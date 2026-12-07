@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Failure Modes, Logit Distillation Recovery, and Clinical Generalization Boundaries of CellGemma in Primary Human Glioma"
 message: "If you use this benchmark suite, CGR-Logit v2, or Bilinear Hybrid v4 code/outputs, please cite this repository."
 type: software
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/DeshengKong/cellgemma-glioma-bridge"

@@ -336,14 +336,27 @@ def test_v6_exact_ezh1_ezh2_random_ablation_and_calibrated_wording() -> None:
     assert rp["wilcoxon_p_host_filtered_vs_random_cdkn1a"] < 0.01
     assert rp["wilcoxon_p_host_filtered_vs_random_gdf15"] < 0.02
 
-    # Calibrated wording audit: zero hype terms & updated exact v6 findings in public manuscript
+    # Calibrated wording & v1.3.0 attribution/panel-callout audit
     for fname in ("cellgemma_gliostate_brief_comm.md", "cellgemma_gliostate_brief_comm.tex"):
         txt = (REPO_ROOT / "manuscript" / fname).read_text(encoding="utf-8")
         assert "breakthrough" not in txt.lower(), f"Uncalibrated hype word 'breakthrough' found in {fname}"
         assert "indispensable" not in txt.lower(), f"Overclaimed word 'indispensable' found in {fname}"
+        assert "adding \\textit{cis}-atac priors yields" not in txt.lower()
+        assert "adding `cis-atac` priors yields" not in txt.lower()
+        assert "adding cellgemma logits and interactions" in txt.lower(), f"Missing corrected M3->M4 attribution in {fname}"
+        assert "no consistent gain occurred in eight paired navtemadlin biopsies" in txt.lower()
         assert "0.9440" in txt, f"Exact EZH1+EZH2 AR cosine 0.9440 missing in {fname}"
         assert "0.0078" in txt, f"Matched random deletion CDKN1A p=0.0078 missing in {fname}"
         assert "5,867.9" in txt, f"Updated cumulative GPU time 5,867.9 missing in {fname}"
+
+    tex_txt = (REPO_ROOT / "manuscript" / "cellgemma_gliostate_brief_comm.tex").read_text(encoding="utf-8")
+    assert "tested 76--2,048-token horizon (Fig.~1b; Table~S1)" in tex_txt
+    assert "0 of 27 organoids up to 2,048 tokens (Fig.~1c)" in tex_txt
+    assert "85.2\\% (23/27) (Fig.~1d; Table~S5)" in tex_txt
+
+    cl_tex = (REPO_ROOT / "manuscript" / "cover_letter_communications_biology.tex").read_text(encoding="utf-8")
+    assert "submitted to \\texttt{bioRxiv}" in cl_tex
+    assert "posted to \\texttt{bioRxiv}" not in cl_tex
 
 
 def test_locked_gliostate_repositories_untouched() -> None:

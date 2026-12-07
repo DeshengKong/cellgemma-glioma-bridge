@@ -180,7 +180,7 @@ def build_figure1(data: dict) -> dict:
     ax_d.set_xlabel("% of Surgical GBM Organoids (n = 27) Truncated Outside Top-1,000 'Source:' Prompt")
     ax_d.set_title("D. Rank-1,000 Input Truncation Census Across All 27 Surgical GBM Organoids\n(Sentinels, CAR-T Antigens, MHC-I & Adaptive Checkpoints)")
     handles = [
-        mpl.patches.Patch(facecolor=OI["vermilion"], edgecolor=OI["black"], label="GlioState P4 k=7 Sentinels"),
+        mpl.patches.Patch(facecolor=OI["vermilion"], edgecolor=OI["black"], label="Proliferative / Lineage Sentinels"),
         mpl.patches.Patch(facecolor=OI["purple"], edgecolor=OI["black"], label="GBM CAR-T Surface Antigens"),
         mpl.patches.Patch(facecolor=OI["orange"], edgecolor=OI["black"], label="PD-L1 / IDO1 Checkpoints"),
         mpl.patches.Patch(facecolor=OI["blue"], edgecolor=OI["black"], label="MHC-I Presentation"),
