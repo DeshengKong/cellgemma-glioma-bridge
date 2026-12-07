@@ -345,6 +345,10 @@ def test_v6_exact_ezh1_ezh2_random_ablation_and_calibrated_wording() -> None:
         assert "adding `cis-atac` priors yields" not in txt.lower()
         assert "adding cellgemma logits and interactions" in txt.lower(), f"Missing corrected M3->M4 attribution in {fname}"
         assert "no consistent gain occurred in eight paired navtemadlin biopsies" in txt.lower()
+        assert "-0.1816" not in txt, f"Stale NCT03107780 AR-512 panel r -0.1816 found in {fname} (must be -0.0885)"
+        assert "-0.0885" in txt, f"Exact NCT03107780 AR-512 panel r -0.0885 missing in {fname}"
+        assert "0/19 sign-flip loci recovered" in txt.lower()
+        assert "two navtemadlin-treated 3d gliomasphere lines" in txt.lower()
         assert "0.9440" in txt, f"Exact EZH1+EZH2 AR cosine 0.9440 missing in {fname}"
         assert "0.0078" in txt, f"Matched random deletion CDKN1A p=0.0078 missing in {fname}"
         assert "5,867.9" in txt, f"Updated cumulative GPU time 5,867.9 missing in {fname}"
