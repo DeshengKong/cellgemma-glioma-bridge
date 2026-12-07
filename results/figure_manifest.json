@@ -1,0 +1,22 @@
+{
+  "provenance": {
+    "raw_inputs": [
+      "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/results/glioma_eval_matrices.npz",
+      "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/results/glioma_eval_meta.json",
+      "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/results/cellgemma_glioma_benchmark_results.json"
+    ],
+    "palette": "Okabe-Ito colorblind-safe + redundant markers/hatches",
+    "dpi": 300,
+    "pdf_fonttype": 42
+  },
+  "figures": {
+    "figure1": {
+      "png": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/figures/fig1_cellgemma_gbo_ifng_and_chromatin.png",
+      "pdf": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/figures/fig1_cellgemma_gbo_ifng_and_chromatin.pdf"
+    },
+    "figure2": {
+      "png": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/figures/fig2_gbm_cart_bbb_reranking_and_diagnostics.png",
+      "pdf": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/figures/fig2_gbm_cart_bbb_reranking_and_diagnostics.pdf"
+    }
+  }
+}

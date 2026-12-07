@@ -1,0 +1,25 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# LaTeX build temporaries
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+
+# Exclude third-party downloaded HF/DeepMind docs & large caches (auto-fetched by scripts via hf_hub_download)
+docs/
+docs/cellgemma-report.pdf
+
+# Exclude private internal sibling-paper rebuttal pack & local submission portal staging files
+manuscript/reviewer_response_pack_for_gliostate.md
+manuscript/cover_letter_*
+manuscript/SUBMISSION_CHECKLIST.md
+manuscript/submission_portal_pack/

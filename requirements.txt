@@ -1,0 +1,16 @@
+# Python dependencies for local figure/table generation, verification, and Colab BF16 inference
+numpy>=1.26.0
+scipy>=1.13.0
+pandas>=2.2.0
+pyarrow>=16.0.0
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+pillow>=10.3.0
+pytest>=8.0.0
+
+# Cloud GPU inference dependencies (Colab NVIDIA L4 / Tesla T4 High-RAM native bfloat16)
+torch>=2.4.0
+transformers>=4.51.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.25.0

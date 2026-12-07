@@ -1,0 +1,1355 @@
+{
+  "stage_runtime_sec": 155.03,
+  "drug_accum": {
+    "trametinib": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 40,
+        "n_down": 39,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.0013805031776428223,
+            "tok_score": 0.0,
+            "pred_expr": 0.28988754749298096,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "HK2",
+          "MBNL2",
+          "GBE1",
+          "P4HA1",
+          "ERO1A",
+          "MXI1",
+          "EGLN1",
+          "PFKFB4",
+          "GPI",
+          "ZNF292",
+          "HELZ",
+          "OGA"
+        ],
+        "top_down_preview": [
+          "DUSP6",
+          "PHLDA1",
+          "EGR1",
+          "SPRY4",
+          "SPRED1",
+          "TRIB2",
+          "DUSP4",
+          "MT-CO3",
+          "ETV1",
+          "ETV5",
+          "HNRNPC",
+          "MT-CO1"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.0013804435729980469,
+            "tok_score": 0.0,
+            "pred_expr": 1.454426884651184,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "KCNMA1",
+          "GBE1",
+          "SEMA3C",
+          "COL3A1",
+          "FBN1",
+          "CRIM1",
+          "COL1A2",
+          "SDK1",
+          "MBNL2",
+          "ARL15",
+          "PRELID2",
+          "P4HA1"
+        ],
+        "top_down_preview": [
+          "MT-ND1",
+          "MT-CO3",
+          "CD44",
+          "MT-ATP6",
+          "FN1",
+          "MT-ND4L",
+          "DHX9",
+          "MCM4",
+          "AFAP1",
+          "ENC1",
+          "COL18A1",
+          "EML4"
+        ]
+      }
+    ],
+    "abemaciclib": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.0013805031776428223,
+            "tok_score": 0.0,
+            "pred_expr": 0.28988754749298096,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "HSP90AB1",
+          "RPS12",
+          "RPL12",
+          "RPL34",
+          "NCL",
+          "ENO1",
+          "EIF3A",
+          "HSPD1",
+          "NPM1",
+          "WDR43",
+          "GARS1",
+          "PABPC1"
+        ],
+        "top_down_preview": [
+          "MT-ND1",
+          "MT-ND4L",
+          "MT-CO3",
+          "MT-CO2",
+          "MT-ND4",
+          "MT-CO1",
+          "MEST",
+          "COL1A2",
+          "VIM",
+          "TIMP2",
+          "CUX1",
+          "SOX4"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.0013804435729980469,
+            "tok_score": 0.0,
+            "pred_expr": 1.454426884651184,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "RPL12",
+          "HSP90AB1",
+          "RPS6",
+          "RPS8",
+          "PABPC1",
+          "RPL19",
+          "RPS23",
+          "NCL",
+          "RPL37A",
+          "RPS3",
+          "RPL34",
+          "GAPDH"
+        ],
+        "top_down_preview": [
+          "MT-ND4L",
+          "MT-CO3",
+          "MT-ND1",
+          "MT-CO1",
+          "MT-ND2",
+          "MT-CO2",
+          "MT-ND5",
+          "MT-CYB",
+          "NFIX",
+          "COL5A2",
+          "KDM6A",
+          "FGF2"
+        ]
+      }
+    ],
+    "paxalisib": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.0013805031776428223,
+            "tok_score": 0.0,
+            "pred_expr": 0.28988754749298096,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "HSPB1",
+          "TRIO",
+          "USP9X",
+          "PTK2",
+          "IRF2BP2",
+          "PEG10",
+          "APBB2",
+          "EZR",
+          "MYOF",
+          "UTRN",
+          "PPFIBP1",
+          "PDGFC"
+        ],
+        "top_down_preview": [
+          "GAPDH",
+          "PHLDA1",
+          "RPS2",
+          "NFIA",
+          "ETV1",
+          "SEC61G",
+          "DUSP6",
+          "EGR1",
+          "COLGALT2",
+          "ETV4",
+          "TMED9",
+          "TUBA1B"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 39,
+        "n_down": 38,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.0013804435729980469,
+            "tok_score": 0.0,
+            "pred_expr": 1.454426884651184,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "ARHGEF10",
+          "PDCD4",
+          "TMSB10",
+          "RPS3",
+          "AGAP1",
+          "ANKRD12",
+          "MKNK2",
+          "ENO1",
+          "CYB5R3",
+          "VAT1",
+          "SKAP2",
+          "RPL32"
+        ],
+        "top_down_preview": [
+          "EIF4G2",
+          "ATN1",
+          "PRNP",
+          "ALDOA",
+          "IL6ST",
+          "MICAL3",
+          "FYTTD1",
+          "RFFL",
+          "TRAF7",
+          "KHDC4",
+          "KIF1B",
+          "SLPI"
+        ]
+      }
+    ],
+    "osimertinib": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 39,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.0013805031776428223,
+            "tok_score": 0.0,
+            "pred_expr": 0.28988754749298096,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "OGA",
+          "FNDC3B",
+          "RYBP",
+          "TRPM7",
+          "GPCPD1",
+          "FTH1",
+          "PPME1",
+          "CAPN5",
+          "GNG2",
+          "STK32A",
+          "RNF150",
+          "MEF2A"
+        ],
+        "top_down_preview": [
+          "TUBA1B",
+          "MT-CO3",
+          "MT-ND1",
+          "MT-ATP6",
+          "MT-CO1",
+          "MKI67",
+          "DDX5",
+          "ATN1",
+          "CDK6",
+          "FUS",
+          "CHD4",
+          "SRSF1"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 40,
+        "n_down": 38,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.0013804435729980469,
+            "tok_score": 0.0,
+            "pred_expr": 1.454426884651184,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "WDFY1",
+          "TMEM255B",
+          "CSTB",
+          "DOCK6",
+          "OGA",
+          "ANKRD36",
+          "PGK1",
+          "HDAC9",
+          "NPC1",
+          "PLD3",
+          "PDXK",
+          "AHNAK2"
+        ],
+        "top_down_preview": [
+          "MT-CO3",
+          "MT-ATP6",
+          "TAPBP",
+          "IL6ST",
+          "ATP2A2",
+          "GAPDH",
+          "NFKBIZ",
+          "ATXN2L",
+          "EIF2S1",
+          "ENTPD4",
+          "PANK2",
+          "PRMT3"
+        ]
+      }
+    ],
+    "vorasidenib": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 40,
+        "n_down": 39,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.0013805031776428223,
+            "tok_score": 0.0,
+            "pred_expr": 0.28988754749298096,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "PFKFB4",
+          "HILPDA",
+          "KDM4B",
+          "TUFT1",
+          "IRF2BP2",
+          "HERC3",
+          "ADM",
+          "P4HA1",
+          "WSB1",
+          "PDK3",
+          "HK2",
+          "GYS1"
+        ],
+        "top_down_preview": [
+          "MT-CO1",
+          "VIM",
+          "GAPDH",
+          "MT-CYB",
+          "MT-ND4",
+          "RPL15",
+          "EIF4G2",
+          "H1-4",
+          "PPIA",
+          "ATP2A2",
+          "COLGALT2",
+          "MT-ND1"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.0013804435729980469,
+            "tok_score": 0.0,
+            "pred_expr": 1.454426884651184,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "COPB1",
+          "TPT1",
+          "RPL11",
+          "FSCN1",
+          "FAM177A1",
+          "RPS4X",
+          "SLC25A6",
+          "GUK1",
+          "RPL10",
+          "S100A6",
+          "TOMM20",
+          "RPS3"
+        ],
+        "top_down_preview": [
+          "MT-ND5",
+          "TNRC6A",
+          "ITGAV",
+          "ACO1",
+          "EXT2",
+          "LRRCC1",
+          "FAM120AOS",
+          "SPRR2B",
+          "ENTPD4",
+          "H1-10",
+          "PRKACB",
+          "INVS"
+        ]
+      }
+    ],
+    "temozolomide": [
+      {
+        "phenotype": "GPNMB_Low_GBO",
+        "patient_id": "9096",
+        "n_up": 40,
+        "n_down": 40,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431841388344765,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011992694344371557,
+            "ctrl_expr": 0.0008449510205537081
+          },
+          "CD276": {
+            "lfc": -0.0006752908229827881,
+            "tok_score": 0.0,
+            "pred_expr": 0.25392091274261475,
+            "ctrl_expr": 0.25459620356559753
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 2.8373053073883057,
+            "ctrl_expr": 2.8763253688812256
+          },
+          "IL13RA2": {
+            "lfc": 6.845091411378235e-05,
+            "tok_score": 0.0,
+            "pred_expr": 6.845091411378235e-05,
+            "ctrl_expr": 0.0
+          },
+          "CALR": {
+            "lfc": 0.047246843576431274,
+            "tok_score": 0.0,
+            "pred_expr": 0.4597313106060028,
+            "ctrl_expr": 0.41248446702957153
+          },
+          "B2M": {
+            "lfc": 0.05767601728439331,
+            "tok_score": 0.0,
+            "pred_expr": 0.5615457892417908,
+            "ctrl_expr": 0.5038697719573975
+          },
+          "HLA-A": {
+            "lfc": 0.008623898029327393,
+            "tok_score": 0.0,
+            "pred_expr": 0.4991258382797241,
+            "ctrl_expr": 0.49050194025039673
+          },
+          "HLA-B": {
+            "lfc": -0.016074806451797485,
+            "tok_score": 0.0,
+            "pred_expr": 0.3703311085700989,
+            "ctrl_expr": 0.38640591502189636
+          },
+          "HLA-C": {
+            "lfc": -0.023317813873291016,
+            "tok_score": -0.2037950470905062,
+            "pred_expr": 0.26795023679733276,
+            "ctrl_expr": 0.2912680506706238
+          },
+          "CD274": {
+            "lfc": 0.0011887185974046588,
+            "tok_score": 0.0,
+            "pred_expr": 0.0011887185974046588,
+            "ctrl_expr": 0.0
+          },
+          "IDO1": {
+            "lfc": 0.0,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0
+          },
+          "LGALS9": {
+            "lfc": -0.0016891886480152607,
+            "tok_score": 0.0,
+            "pred_expr": 0.0,
+            "ctrl_expr": 0.0016891886480152607
+          }
+        },
+        "top_up_preview": [
+          "RPS6",
+          "LUC7L3",
+          "ANKRD12",
+          "PTMA",
+          "RPLP2",
+          "PNISR",
+          "PPIG",
+          "OGA",
+          "DIAPH1",
+          "RBM25",
+          "RSRC2",
+          "RPL37A"
+        ],
+        "top_down_preview": [
+          "MT-CYB",
+          "MT-ND1",
+          "MT-ND4L",
+          "TUBB",
+          "MT-CO1",
+          "MT-ATP8",
+          "MT-CO3",
+          "MT-ND5",
+          "ITGB8",
+          "MARCKSL1",
+          "MT-CO2",
+          "FASN"
+        ]
+      },
+      {
+        "phenotype": "MES_High_GBO",
+        "patient_id": "9469",
+        "n_up": 40,
+        "n_down": 39,
+        "genes": {
+          "GPNMB": {
+            "lfc": 0.00035431981086730957,
+            "tok_score": 0.0,
+            "pred_expr": 0.08317212015390396,
+            "ctrl_expr": 0.08281780034303665
+          },
+          "CD276": {
+            "lfc": -0.0006752759218215942,
+            "tok_score": 0.0,
+            "pred_expr": 0.16770386695861816,
+            "ctrl_expr": 0.16837914288043976
+          },
+          "EGFR": {
+            "lfc": -0.03902006149291992,
+            "tok_score": 0.0,
+            "pred_expr": 1.1716508865356445,
+            "ctrl_expr": 1.2106709480285645
+          },
+          "IL13RA2": {
+            "lfc": 6.845034658908844e-05,
+            "tok_score": 0.0,
+            "pred_expr": 0.024225659668445587,
+            "ctrl_expr": 0.0241572093218565
+          },
+          "CALR": {
+            "lfc": 0.04724681377410889,
+            "tok_score": 0.0,
+            "pred_expr": 0.9312090277671814,
+            "ctrl_expr": 0.8839622139930725
+          },
+          "B2M": {
+            "lfc": 0.057675957679748535,
+            "tok_score": 0.0,
+            "pred_expr": 1.970141053199768,
+            "ctrl_expr": 1.9124650955200195
+          },
+          "HLA-A": {
+            "lfc": 0.008623957633972168,
+            "tok_score": 0.0,
+            "pred_expr": 1.6276613473892212,
+            "ctrl_expr": 1.619037389755249
+          },
+          "HLA-B": {
+            "lfc": -0.016074776649475098,
+            "tok_score": 0.0,
+            "pred_expr": 1.7681934833526611,
+            "ctrl_expr": 1.7842682600021362
+          },
+          "HLA-C": {
+            "lfc": -0.17165207862854004,
+            "tok_score": -0.3333333333333333,
+            "pred_expr": 1.284155249595642,
+            "ctrl_expr": 1.4558073282241821
+          },
+          "CD274": {
+            "lfc": 0.001188717782497406,
+            "tok_score": 0.0,
+            "pred_expr": 0.04382089897990227,
+            "ctrl_expr": 0.04263218119740486
+          },
+          "IDO1": {
+            "lfc": -0.0003320937976241112,
+            "tok_score": 0.0,
+            "pred_expr": 0.0019575979094952345,
+            "ctrl_expr": 0.0022896917071193457
+          },
+          "LGALS9": {
+            "lfc": -0.00560497771948576,
+            "tok_score": 0.0,
+            "pred_expr": 0.015564302913844585,
+            "ctrl_expr": 0.021169280633330345
+          }
+        },
+        "top_up_preview": [
+          "GOLGA4",
+          "PTMA",
+          "HSP90AB1",
+          "RPS6",
+          "RPL23",
+          "HSP90B1",
+          "RPL26",
+          "RPL37A",
+          "NAP1L1",
+          "RPL12",
+          "RPS3",
+          "OPTN"
+        ],
+        "top_down_preview": [
+          "MT-ND1",
+          "MT-CO2",
+          "MT-CO3",
+          "MT-ND4L",
+          "MT-CO1",
+          "MT-CYB",
+          "HLA-C",
+          "MT-ND5",
+          "SAMD9L",
+          "TAPBP",
+          "TMEM123",
+          "FSTL1"
+        ]
+      }
+    ]
+  },
+  "E3_isogenic_k27m_prc2ko": {
+    "n_active_prc2_genes_gt_025": 297,
+    "n_obs_k27m_vs_wt_sign_flips": 19,
+    "frac_obs_sign_flip": 0.064,
+    "obs_cosine_K27M_vs_K27WT": 0.5466,
+    "cellgemma_pred_cosine_K27M_vs_K27WT": 0.9901,
+    "pearson_interaction_diff_pred_vs_obs": 0.1409,
+    "frac_signflip_genes_where_cellgemma_flips_sign": 0.0526,
+    "frac_signflip_genes_both_signs_correct": 0.0526,
+    "pearson_k27m_prc2ko_genomewide": 0.0229,
+    "pearson_k27wt_prc2ko_genomewide": 0.0186,
+    "single_kd_genotype_invariance": [
+      {
+        "perturbation": "KD_EPHA2",
+        "cosine_pred_K27M_vs_K27WT": 0.9869,
+        "pearson_pred_K27M_vs_K27WT": 0.9868,
+        "pred_gpnmb_lfc_K27M": 0.0795,
+        "pred_gpnmb_lfc_K27WT": 0.0795
+      },
+      {
+        "perturbation": "KD_BMPR1B",
+        "cosine_pred_K27M_vs_K27WT": 0.9887,
+        "pearson_pred_K27M_vs_K27WT": 0.9887,
+        "pred_gpnmb_lfc_K27M": 0.0795,
+        "pred_gpnmb_lfc_K27WT": 0.0795
+      },
+      {
+        "perturbation": "KD_MMP2",
+        "cosine_pred_K27M_vs_K27WT": 0.989,
+        "pearson_pred_K27M_vs_K27WT": 0.9889,
+        "pred_gpnmb_lfc_K27M": 0.0795,
+        "pred_gpnmb_lfc_K27WT": 0.0795
+      },
+      {
+        "perturbation": "KD_DNMT1",
+        "cosine_pred_K27M_vs_K27WT": 0.9904,
+        "pearson_pred_K27M_vs_K27WT": 0.9903,
+        "pred_gpnmb_lfc_K27M": 0.0795,
+        "pred_gpnmb_lfc_K27WT": 0.0795
+      }
+    ]
+  }
+}

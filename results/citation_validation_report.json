@@ -1,0 +1,53 @@
+{
+  "filepath": "/Users/neuro/Downloads/Gliostate/research_notes/cellgemma_2026.bib",
+  "total_entries": 16,
+  "valid_entries": 16,
+  "errors": [],
+  "warnings": [
+    {
+      "type": "missing_recommended_field",
+      "field": "volume",
+      "severity": "medium",
+      "message": "Entry wenkel2026txpert: Missing recommended field \"volume\"",
+      "entry": "wenkel2026txpert"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "volume",
+      "severity": "medium",
+      "message": "Entry adduri2025state: Missing recommended field \"volume\"",
+      "entry": "adduri2025state"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry adduri2025state: Missing recommended field \"pages\"",
+      "entry": "adduri2025state"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "volume",
+      "severity": "medium",
+      "message": "Entry rizvi2026c2s: Missing recommended field \"volume\"",
+      "entry": "rizvi2026c2s"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry rizvi2026c2s: Missing recommended field \"pages\"",
+      "entry": "rizvi2026c2s"
+    }
+  ],
+  "duplicates": [],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}

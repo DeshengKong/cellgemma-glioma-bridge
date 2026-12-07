@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Chromatin-Gated Logit Distillation and Surgical Admixture Purification Bridge Virtual-Cell Foundation Models to Primary Human Glioma}}
+\author{Desheng Kong\\[4pt]
+\small Department of Neurosurgery, Peking University International Hospital, Beijing, China\\
+\small Correspondence: \href{mailto:spinalcord.cn@gmail.com}{spinalcord.cn@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+\noindent Text-native virtual-cell foundation models such as CellGemma promise zero-shot transcriptional perturbation prediction, yet their generalizability to primary surgical human brain tumors remains uncharacterized. Auditing \texttt{google/cellgemma-e4b} in native \texttt{bfloat16} precision (5,464.4 GPU-seconds) across five adult and pediatric glioma cohorts, we identify four structural failure modes: monotonic autoregressive horizon collapse across glioblastoma organoids (genome-wide Pearson $\Delta$ drops from 0.1723 to 0.0693 vs.\ 0.1820 for Mean Shift; $p = 1.49 \times 10^{-7}$), 100\% rank-1,000 truncation of poised immunotherapy sentinels, isogenic \textit{H3.3K27M} mutation blindness ($\cos = 0.9246$), and surgical host-brain admixture sign inversion. Extracting probability-mass-weighted logits (\texttt{CGR-Logit v2}, $19.1\times$ faster), purifying 113 host-brain genes, and multiplying logits with surgical Multiome \textit{cis}-ATAC priors (\texttt{Bilinear Hybrid v4}) rescues primary organoids ($r = 0.2469$, $\text{AUC} = 0.8790$; $p = 1.59 \times 10^{-5}$ over chromatin without CellGemma) and nine glioblastoma stem-cell lines ($p = 0.0117$), while defining boundaries where patient-matched Multiome assays remain indispensable.
+\end{abstract}
+
+\section*{Main Text}
+
+Large-scale single-cell perturbation foundation models aim to predict transcriptional responses to unseen genetic or chemical interventions across biological contexts~\cite{cui2024scgpt,roohani2024gears,adduri2025state,rizvi2026c2s,wenkel2026txpert}, although systematic evaluations show that simple linear baselines remain unexpectedly competitive~\cite{ahlmanneltze2025linear,seal2026counting}. In December 2026, Google DeepMind released CellGemma (\texttt{google/cellgemma-e4b}), a Gemma 4--based two-stage autoregressive language model trained on Tahoe-100M, Parse-10M, and genetic Perturb-seq screens that represents cells as top-1,000 rank-ordered gene strings and predicts perturbation residuals as signed gene lists decoded by dataset-specific multilayer perceptrons~\cite{wang2026cellgemma,gemmateam2026gemma4}. Notably, CellGemma's release report documented weak zero-shot transfer on its sole glioma holdout (\texttt{Glioma\_GSE141383}, DEG $R^2_{k=20} = 0.222 \pm 0.036$ vs.\ $0.325$ for Mean Shift; $\text{ROC-AUC} = 0.40$) and paradoxical CAR-T resistance in TPC-1 cells despite 2.08-fold \textit{GPNMB} induction~\cite{wang2026cellgemma,baker2026gpnmb}. Because glioblastoma (GBM) and pediatric diffuse midline glioma (DMG) present acute clinical barriers—including immune-synapse heterogeneity~\cite{jacob2020gbo,bagley2024cart,logun2025gbocart,savage2026gpnmb_gbm,zemp2026gpnmb_mit}, somatic oncohistone rewiring (\textit{H3.3K27M}), blood--brain barrier (BBB) exclusion, and bulk surgical host-brain admixture—we executed a native \texttt{torch.bfloat16} (zero-quantization) audit of \texttt{google/cellgemma-e4b} across five primary human glioma datasets and developed three lightweight, architecture-preserving remedies (Figs.~1--4; Tables~S1--S5).
+
+\subsection*{Four structural failure modes in primary human glioma}
+
+First, evaluating all $n = 27$ primary surgical GBM organoids (\texttt{GSE185213}) stimulated with IFN-$\gamma$ up to full generation (\texttt{max\_new\_tokens = 2048}, median 2,048 tokens; 18.5\% reaching end-of-sequence) revealed monotonic autoregressive horizon collapse (Fig.~1a; Table~S1). Across causal prefix slices of identical trajectories, mean genome-wide Pearson $\Delta$ declined monotonically from $0.1723 \pm 0.0539$ (76 tokens) to $0.1550$ (160), $0.0963$ (512), $0.0772$ (1,024), and $0.0693 \pm 0.0579$ (2,048 tokens), underperforming the static Parse-10M Mean Shift baseline ($0.1820 \pm 0.0543$) in 26 of 27 patients (exact two-sided Wilcoxon $p = 1.49 \times 10^{-7}$). Canonical IFN-$\gamma$ effectors \textit{IRF1} and \textit{CD274} (PD-L1) were emitted in 0 of 27 organoids even at 2,048 tokens (Fig.~1b).
+
+Second, a rank-1,000 \texttt{Source:} truncation census across the same 27 untreated surgical organoids showed that CellGemma's top-1,000 input cutoff completely erases low-abundance poised CAR-T antigens, proliferative sentinels, and adaptive checkpoints: \textit{IL13RA2}, \textit{EPHA2}, \textit{BIRC5}, \textit{AURKB}, \textit{CD274}, and \textit{IDO1} were absent from \texttt{Source:} in 100\% (27/27) of patients, \textit{GPNMB} in 92.6\% (25/27), and \textit{SOX10} in 85.2\% (23/27) (Fig.~1c; Table~S5).
+
+Third, auditing isogenic pediatric \texttt{SF8628} \textit{H3.3K27M} versus \textit{H3-WT} \texttt{PRC2-KO} (\texttt{GSE293771}, $n = 3$ stochastic seeds at 1,024 tokens) exposed somatic point-mutation collinear blindness (Fig.~2c; Table~S3). Whereas observed \texttt{PRC2-KO} responses diverged strongly between \textit{H3.3K27M} and \textit{H3-WT} ($\cos = 0.5466$, with 19 of 297 active PRC2 targets undergoing true sign flips), CellGemma's \texttt{AR-1024} predictions remained nearly collinear ($\cos = 0.9246$ on mean vectors; per-replicate $0.8561 \pm 0.0022$), recovering both signs correctly in only 5.26\% (1/19) of sign-flip loci (interaction $r = 0.0711$). Dense 282,240-token logits did not resolve genotype blindness ($\cos = 0.8096$, both-sign accuracy 26.32\% vs.\ 25\% chance, interaction $r = 0.0191$).
+
+Fourth, cross-decoder and \texttt{task\_oh} diagnostics on identical 2,048-token Stage-1 outputs across all 10 released MLP decoders (9,237 shared genes) revealed a 13.4-fold residual $L_2$ norm span ($9.3\times$ within scRNA decoders; Fig.~2d; Table~S5). An exhaustive 8-slot \texttt{task\_oh} sweep established that official slot 7 is trained (\texttt{bn0} running mean $\approx 0.245$, \texttt{k562} $r = +0.8968$ at 2,048 tokens) whereas slots 3--6 are untrained (\texttt{bn0 = 0}, exploding residual norms up to $L_2 = 1{,}725$ in \texttt{rpe1} slot 5 and $1{,}720$ in \texttt{tahoe} slot 5; $815$ in \texttt{parse} slot 5; $60$ in \texttt{k562} slot 4). Together with our preliminary short-horizon \texttt{v1} diagnostic (\texttt{k562} $r = -0.9155$ on $\le 20$ emitted genes), this native \texttt{bfloat16} \texttt{bn0} audit mechanistically explains a \texttt{BatchNorm1d} fragility where short generated lists induce out-of-distribution sign inversions during decoding.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_cellgemma_gbo_ifng_and_chromatin.pdf}
+\caption{\textbf{Autoregressive horizon collapse, rank-1,000 sentinel truncation, and \texttt{CGR-Logit} rescue across 27 primary surgical GBM organoids (\texttt{GSE185213}).} Native \texttt{bfloat16} evaluation showing monotonic horizon degradation (76--2,048 tokens) vs.\ Mean Shift ($p = 1.49 \times 10^{-7}$), 0/27 emission of \textit{IRF1}/\textit{CD274}, 100\% rank-1,000 truncation of poised CAR-T/checkpoint loci, and $19.1\times$-faster dense logit rescue of all 9 core immune-synapse genes.}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_gbm_cart_bbb_reranking_and_diagnostics.pdf}
+\caption{\textbf{CNS CAR-T 15-drug 3-body BBB reranking, isogenic \textit{H3.3K27M} blindness, and 10-decoder/\texttt{BatchNorm1d} diagnostics.} Native \texttt{bfloat16} 15-drug $\times$ 2-GBO $\times$ 3-seed reranking (7 LOOCV-verified BBB drugs; \textit{Panobinostat} \textit{EGFR} raw logit $-13.09$), persistent isogenic \textit{H3.3K27M} vs.\ \textit{H3-WT} collinearity ($\cos = 0.925$ AR, $0.810$ logits vs.\ $0.547$ observed), and 13.4-fold cross-decoder scale drift.}
+\label{fig:2}
+\end{figure}
+
+\subsection*{Probability-mass-weighted logit distillation (\texttt{CGR-Logit v2}) rescues sparse decoding}
+
+Inspection of the Gemma 4 tokenizer (\texttt{vocab\_size = 282,240}) showed that 100.0\% of canonical Parse and Tahoe HGNC symbols map to single tokens, while signed outputs tokenize cleanly as two tokens (\texttt{+} or \texttt{-} followed by \texttt{GENE}). Extracting exact two-pass teacher-forced next-token log-probabilities $\ell_+(g) = \log P(g \mid \text{prompt}, \text{``+''})$ and $\ell_-(g) = \log P(g \mid \text{prompt}, \text{``-''})$ across all $\sim$19,720 genes simultaneously ($19.1\times$ faster than \texttt{AR-2048}: 3.68 vs.\ 70.4~s per organoid excluding model-load and E4 overhead) eliminates sparse sampling truncation. Because raw log-odds $\ell_+ - \ell_-$ amplify noisy low-probability tail genes (LOPO-CV $r = 0.1590 < 0.1820$ for Mean Shift), we introduced probability-mass-weighted (\texttt{Mass-Logit v2}) and tempered signed-probability (\texttt{Signed-Prob v2}) readouts:
+\begin{equation}
+\tilde{s}_{\text{mass},\tau}(g) = \bigl(\ell_+(g) - \ell_-(g)\bigr)\exp\!\bigl(\tau \max(\ell_+(g), \ell_-(g))\bigr), \qquad
+\tilde{s}_{\text{prob},\tau}(g) = e^{\tau \ell_+(g)} - e^{\tau \ell_-(g)}.
+\end{equation}
+At $\tau = 0.50$, \texttt{Mass-Logit v2} attenuates tail noise (raising the \textit{B2M}:\textit{EPHA2} ratio from $1.19\times$ raw to $15.6\times$, a $13.2\times$ relative attenuation of \textit{EPHA2}) while rescuing 9 of 9 core IFN-$\gamma$/MHC-I/checkpoint loci (\textit{B2M}, \textit{HLA-A/B/C}, \textit{TAP1}, \textit{STAT1}, \textit{IRF1}, \textit{CD274}, \textit{IDO1}; standard-prompt raw log-odds $+8.6$ to $+17.9$). Under strict Leave-One-Patient-Out cross-validation (LOPO-CV, 0\% leakage) on \texttt{GSE185213}, \texttt{Mass-Logit v2} surpassed Mean Shift in 27 of 27 (100\%) primary GBM organoids (GW Pearson $r = 0.1850$ vs.\ $0.1820$, Wilcoxon $p = 1.49 \times 10^{-8}$; DEG-100 $\text{AUC} = 0.7920$ vs.\ $0.7868$, $p = 1.37 \times 10^{-5}$; Fig.~3c; Table~S1). Conversely, a causal Sentinel-Pinned \texttt{Source:} ablation injecting 24 truncated sentinels into the prompt tail degraded accuracy ($r = 0.1834$, $\text{AUC} = 0.7891$, cutting \textit{IDO1} mass-logit by 53\%), showing that prompt-stuffing cannot replace epigenomic gating.
+
+Zero-shot validation across three independent drug cohorts confirmed broad utility: (i) in the 15-drug CNS CAR-T screen (90 \texttt{AR-512} + 30 logit runs), dense logits broke ties, exposed \textit{Panobinostat}-driven \textit{EGFR} suppression (6/6 AR runs, $-0.368$; raw logit $-13.09$), demoted BBB-impermeant hits (\textit{Tazemetostat} \#1$\rightarrow$\#7, \textit{Marimastat} \#2$\rightarrow$\#10, \textit{NVP-BHG712} \#13), and promoted BBB-penetrant candidates (\#1 \textit{Vorasidenib}, \#4 \textit{Trotabresib}, \#5 \textit{Abemaciclib}, \#6 \textit{Paxalisib}; Fig.~2a--b; Table~S2); (ii) in pediatric \textit{H3.3K27M} \texttt{DIPGXIII} (\texttt{GSM3003393--3404}), \texttt{Mass-Logit v2} ($\tau = 0.50$) outperformed \texttt{AR-512} on both \textit{Entinostat} (GW $r$ $3.3\times$ higher: $0.0118 \rightarrow 0.0393$; $\text{AUC}$ $0.504 \rightarrow 0.624$; \texttt{Signed-Prob} $r = 0.0474$ [$4.0\times$]) and unseen bifunctional \textit{Corin} (GW $r$ $2.0\times$ higher: $0.0233 \rightarrow 0.0457$; $\text{AUC}$ $0.592 \rightarrow 0.651$; sensitivity readouts: \texttt{Mass-Logit} $\tau=0.25$ $\text{AUC} = 0.655$ and \texttt{Raw Log-Odds} GW $r = 0.0672$ [$2.9\times$], Top-100 $r = 0.277$ vs.\ $0.124$; Fig.~3b; Table~S3); and (iii) across nine independent human \textit{TP53}-WT GBM stem-cell lines (\texttt{GSE291870} $n = 7$ + \texttt{GSE280891} $n = 2$), zero-shot \texttt{Signed-Prob v2} rescued the 18-gene clinical \textit{TP53/P4} panel from $-0.2898$ (\texttt{AR-512}) to $+0.2311$ (8/9 wins, Wilcoxon $p = 0.0117$; \texttt{Signed-Prob} $\text{AUC} = 0.5434$, $p = 0.0078$; \texttt{Mass-Logit v2} panel $r = +0.2135$, $p = 0.0195$, $\text{AUC} = 0.5453$, 8/9 wins, $p = 0.0078$; \texttt{GSE291870}-only $n = 7$ Wilcoxon $p = 0.0469$; Fig.~4a; Table~S4). At \textit{CDKN1A} (p21), raw log-odds were positive in 9/9 malignant GSCs ($+1.62$ to $+18.67$, median $+9.36$) but negative ($-1.33$) in normal brain microvascular endothelial cells (\texttt{HF3726 HBMEC}, though panel-wide \texttt{Signed-Prob} $r = +0.2046$), indicating locus-level \textit{CDKN1A} specificity alongside culture-state differences (3D \texttt{GSE280891} mean $+0.628$ vs.\ \texttt{GSE291870} $+0.118$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_v3_clinical_navtemadlin_dipg_and_mass_logit.pdf}
+\caption{\textbf{Clinical \textit{Navtemadlin} Double Generalization Gap, \texttt{DIPGXIII} unseen \textit{Corin} rescue, and \texttt{Mass-Weighted CGR-Logit v2} 27/27 breakthrough.} Zero-shot 3D gliomasphere rescue vs.\ persistent negative correlation across all 5 CellGemma readouts in \texttt{NCT03107780} in vivo surgical biopsies ($n = 8$), \texttt{DIPGXIII} \textit{Entinostat}/\textit{Corin} zero-shot gains, 27/27 GBO wins ($p = 1.49 \times 10^{-8}$), and causal falsification of Sentinel-Pinned prompt stuffing.}
+\label{fig:3}
+\end{figure}
+
+\subsection*{Interventional surgical admixture purification and bilinear \textit{cis}-ATAC hybrid operator}
+
+On paired in vivo surgical biopsies from the \texttt{NCT03107780} oral \textit{Navtemadlin} trial ($n = 8$ patients), uncleaned surgical prompts suffered wrong-sign collapse (panel $r = -0.1891$, \textit{CDKN1A} $= -3.02$ [1/8 positive], \textit{GDF15} $= -5.28$; Fig.~4b; Table~S4). Stripping 113 curated non-malignant host-brain/myelin/neuronal/microglial/endothelial/mitochondrial genes from \texttt{Source:} (Regime~2) directionally flipped all three canonical \textit{TP53} targets and the mean clinical panel to positive zero-shot polarity (\textit{CDKN1A} $+3.52$ [4/8], \textit{MDM2} $+3.53$ [5/8], \textit{GDF15} $+9.16$, panel $r = +0.1227$ [6/8 improved, 6/8 positive, 5/8 improved into positive polarity, 1 worsened (P1 $-0.087 \rightarrow -0.806$); non-significant at $n = 8$, Wilcoxon $p = 0.195$], GW $r$ $+50\%$ to $0.0426$), whereas naive 50/50 external GSC centroid mixing (Regime~3) severely degraded performance (panel $r = -0.4745$, \textit{CDKN1A} $= -0.22$). This interventional double-dissociation provides directional evidence that bulk host-brain admixture drives in vivo sign inversion while patient-specific malignant rank identity must be preserved.
+
+Finally, coupling \texttt{CGR-Logit v2} multiplicatively with genome-wide surgical GBM Multiome \textit{cis}-ATAC priors (19,258/19,720 matched genes: \texttt{pr\_open}, \texttt{di\_AC - di\_OPC}, and bilinear interactions) in strict LOPO-CV (\texttt{CellGemma-GlioState Bilinear Hybrid v4}, \texttt{M4}; Fig.~4c--d; Tables~S1 and~S4) achieved \textbf{GW $r = 0.2469$} and \textbf{DEG-100 $\text{AUC} = 0.8790$} on \texttt{GSE185213} ($n = 27$), outperforming Mean Shift ($0.1820$, 25/27 wins, $p = 7.45 \times 10^{-8}$), \texttt{M1 Mass-Logit v2} ($0.1879$, $p = 1.49 \times 10^{-7}$), \texttt{M2 cis-ATAC Only} ($0.1313$), and the strictly controlled no-CellGemma baseline \texttt{M3} (\texttt{MS + ctrl + cis-ATAC}, $0.2415$) in \textbf{23 of 27 patients} ($p = 1.59 \times 10^{-5}$; Synapse-30 $r$ $0.2318 \rightarrow 0.2925$, while pure \texttt{M1} without \texttt{ctrl\_expr} reached $0.4173$). Standardized fold-averaged Ridge weights confirmed genuine multiplicative chromatin gating (\texttt{Mass-Logit} $+0.01037$, \texttt{di\_AC - di\_OPC} $+0.00693$, and \texttt{Mass-Logit $\times$ pr\_open} $+0.00616$). In contrast, on heterogeneous bulk \texttt{NCT03107780} biopsies ($n = 8$), \texttt{M4} (using Regime~3 projected logits, $0.2408$) matched no-CellGemma \texttt{M3b} ($0.2404$, $p = 0.844$). A dedicated native \texttt{bfloat16} Regime~2 sensitivity analysis (\texttt{v5}; Table~S4) confirmed that Regime~2 purified logits boosted pure logit LOPO-CV by $+73\%$ (\texttt{M3c} GW $r = 0.0430$ vs.\ \texttt{M1} $0.0249$, $p = 0.0547$; \texttt{M4c} without \texttt{ctrl\_expr} reached $0.0559$, 6/8 wins, $\text{AUC} = 0.5948$), yet the full Regime~2 Bilinear Hybrid (\texttt{M4b}) still matched \texttt{M3b} (GW $r = 0.2409$ vs.\ $0.2404$, 4/8 wins, $p = 0.641$; \textit{TP53/P4} panel $-0.1015$ vs.\ $-0.0986$, $p = 1.000$) because baseline homeostasis (\texttt{ctrl\_expr} $= -0.0205$) dominates global bulk Ridge regardless of prompt regime, confirming directly that heterogeneous bulk surgical resections require patient-matched single-cell Multiome profiling rather than static population-average epigenomic priors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_v4_9gsc_admixture_and_bilinear_hybrid.pdf}
+\caption{\textbf{Nine-line human GBM GSC replication, interventional surgical admixture purification, and \texttt{CellGemma-GlioState Bilinear Hybrid v4}.} \textbf{(a)} 9-GSC replication (\texttt{Signed-Prob} 8/9 wins, $p = 0.0117$; \texttt{Mass-Logit} AUC $p = 0.0078$) + normal \texttt{HBMEC} control (\textit{CDKN1A} $-1.33$). \textbf{(b)} Interventional double-dissociation on \texttt{NCT03107780} ($n = 8$; 6/8 improved, $p = 0.195$; naive GSC blend $-0.475$). \textbf{(c)} Strict LOPO-CV nested ablation on \texttt{GSE185213} ($n = 27$). \textbf{(d)} Fold-averaged standardized weights showing multiplicative \texttt{Mass-Logit $\times$ pr\_open} ($+0.0062$) gating on GBOs vs.\ the \texttt{ctrl\_expr}-dominated boundary on bulk \texttt{NCT03107780} biopsies (confirmed identically with Regime~2 purified logits in \texttt{v5} Table~S4: \texttt{M4b} $0.2409$ vs.\ \texttt{M3b} $0.2404$, $p = 0.641$).}
+\label{fig:4}
+\end{figure}
+
+\section*{Methods}
+
+\subsection*{Model weights, precision, and hardware governance}
+All foundation-model inferences used official Hugging Face weights \texttt{google/cellgemma-e4b} (vocabulary size 282,240)~\cite{wang2026cellgemma,gemmateam2026gemma4} executed exclusively in native \texttt{torch.bfloat16} (zero 4-bit/8-bit quantization) on Google Colab \texttt{NVIDIA L4} High-RAM GPUs (22.03~GB VRAM; peak allocated VRAM 16.68--19.06~GB across v2--v4, 16.96~GB in v4) plus a \texttt{Tesla T4} High-RAM CPU-offloaded native \texttt{bfloat16} sensitivity run (v5, 12.13~GB peak VRAM, cross-GPU parity confirmed on Regime~1 and Regime~2), using \texttt{logits\_to\_keep=1} and \texttt{use\_cache=False} for logit extraction. Cumulative GPU runtime across all v2--v5 experiments totaled 5,464.4~s (Stage~A 2,039.55~s; Stage~B 1,962.78~s; v3 434.48~s; v4 476.88~s; v5 550.69~s; 4.44 Compute Units total; Table~S5). Autoregressive generation followed CellGemma's official chat template (\texttt{<bos><|turn>user}\ldots\texttt{<turn|><|turn>model}), \texttt{do\_sample=True}, \texttt{temperature=0.7}, fixed deterministic seeds, and official \texttt{ExpressionDecoder} MLPs (\texttt{parse} or \texttt{tahoe}, library-depth scaling 52,998 or 1,543, \texttt{task\_oh} slot~7).
+
+\subsection*{Cohorts and chemical verification}
+Five human glioma perturbation datasets were harmonized to CellGemma's 19,720 canonical HGNC gene universe: (i)~\texttt{GSE185213} primary surgical GBM organoids ($n = 27$ patients, control vs.\ IFN-$\gamma$; 100\% single-token Parse coverage); (ii)~\texttt{GSE293771} isogenic pediatric \texttt{SF8628} \textit{H3.3K27M} vs.\ \textit{H3-WT} \texttt{PRC2-KO} and four single knockdowns ($n = 3$ stochastic seeds); (iii)~\texttt{GSM3003393--3404} \texttt{DIPGXIII} \textit{H3.3K27M} DMG cells treated with \textit{Entinostat} (PubChem CID~4261) or unseen bifunctional LSD1/HDAC inhibitor \textit{Corin} (CID~134828251, $n = 3$ replicates); (iv)~\texttt{GSE280891} 3D gliomaspheres (\texttt{BT145}, \texttt{BT286}) plus \texttt{GSE291870} seven independent human \textit{TP53}-WT GBM GSC lines (\texttt{HF2381}, \texttt{HF2587}, \texttt{HF2927}, \texttt{HF3035}, \texttt{HF3055}, \texttt{HF3178}, \texttt{HF3451}; 19,641/19,720 genes matched) and one normal brain microvascular endothelial line (\texttt{HF3726 HBMEC}) treated with \textit{Navtemadlin}/MDM2i (CID~58573469); and (v)~\texttt{NCT03107780} paired pre- vs.\ on-treatment surgical GBM biopsies ($n = 8$ patients) receiving oral \textit{Navtemadlin} (minor numerical shifts between V3-A [$-0.2043$] and V4-B Regime~1 [$-0.1891$] reflect updated v4 19,720-gene alignment). Genome-wide surgical GBM Multiome \textit{cis}-ATAC priors (\texttt{pr\_open\_strict\_cnv}, \texttt{di\_AC\_strict\_cnv}, \texttt{di\_OPC\_strict\_cnv}) matched 19,258/19,720 genes.
+
+\subsection*{\texttt{CGR-Logit v2}, admixture purification, and strict LOPO-CV}
+For each prompt, two single-step forward passes append \texttt{+} and \texttt{-} to the model turn prefix to obtain log-softmax vectors $\ell_+(g), \ell_-(g)$ over all single-token genes simultaneously, yielding \texttt{Mass-Logit v2} ($\tau = 0.50$) and \texttt{Signed-Prob v2} ($\tau = 0.50$). Interventional surgical admixture purification (Regime~2) excludes 113 curated non-malignant myelin, neuronal, microglial, host-astrocyte, endothelial, and mitochondrial genes prior to top-1,000 \texttt{Source:} and \texttt{Mean Global prediction:} ranking; Regime~3 blends 50\% purified patient proportions with 50\% \texttt{GSE291870} malignant GSC centroid proportions. All V4-C and V5 Ridge regressions (\texttt{l2\_reg = 10.0} for 2--4 features; \texttt{25.0} for 8--9-feature bilinear models; unpenalized intercept) standardize every feature exclusively using the $N-1$ training patients inside each Leave-One-Patient-Out fold (0\% leakage).
+
+\subsection*{Statistical analysis and reproducibility}
+All paired patient- or line-level comparisons use exact two-sided Wilcoxon signed-rank tests (\texttt{scipy.stats.wilcoxon}) without parametric normality assumptions. Differential-expression ranking uses \texttt{DEG-100 ROC-AUC} contrasting the top 100 upregulated vs.\ top 100 downregulated observed genes. All figures (Figs.~1--4) and Supplementary Tables (Tables~S1--S5) are generated programmatically with zero hard-coded metric literals from verified v2--v5 native \texttt{bfloat16} JSON outputs and audited by an automated \texttt{pytest} suite. Citation verification, figure audits, and consistency checks followed validated agentic research workflows~\cite{kassis2026skills}.
+
+\section*{Data Availability}
+\noindent Public glioma datasets are accessible via Gene Expression Omnibus (GEO accessions \texttt{GSE185213}, \texttt{GSE293771}, \texttt{GSM3003393--3404}, \texttt{GSE280891}, and \texttt{GSE291870}) and clinical trial \texttt{NCT03107780}; \texttt{google/cellgemma-e4b} weights are hosted on Hugging Face (\href{https://huggingface.co/google/cellgemma-e4b}{\texttt{huggingface.co/google/cellgemma-e4b}}). All processed native \texttt{bfloat16} benchmark outputs and Supplementary Tables~S1--S5 are openly archived at \href{https://github.com/DeshengKong/cellgemma-glioma-bridge}{\texttt{github.com/DeshengKong/cellgemma-glioma-bridge}}.
+
+\section*{Code Availability}
+\noindent End-to-end reproducible scripts (\texttt{scripts/01}--\texttt{scripts/12}) and the automated verification suite (\nolinkurl{tests/test_cellgemma_integration_audit.py}) are publicly available under the MIT License at \href{https://github.com/DeshengKong/cellgemma-glioma-bridge}{\texttt{https://github.com/DeshengKong/cellgemma-glioma-bridge}} (release \texttt{v1.0.0}).
+
+\section*{Declarations}
+\noindent\textbf{Author Contributions:} Desheng Kong conceived the study, directed all computational analyses and clinical benchmarking, and assumes full accountability for the scientific content.\\
+\noindent\textbf{Funding:} None. This work received no specific external grant funding from public, commercial, or not-for-profit sectors.\\
+\noindent\textbf{Ethics:} All analyzed datasets are previously published, de-identified public cohorts; no new human subjects were recruited.\\
+\noindent\textbf{Competing Interests:} The author declares no competing interests.\\
+\noindent\textbf{AI Assistance Disclosure:} Structured literature auditing, code execution scaffolding, and consistency verification used agentic research tools under human oversight; all scientific claims and quantitative outputs were reviewed and verified by the author~\cite{kassis2026skills}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{cellgemma_2026}
+
+\clearpage
+\appendix
+\section*{Supplementary Tables S1--S5 (Programmatically Bound to Native \texttt{bfloat16} Outputs)}
+\input{tables/table_s1_gbo_ifng_horizon_and_lopo_ablation.tex}
+\input{tables/table_s2_cart_15drug_bbb_3body_reranking.tex}
+\input{tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.tex}
+\input{tables/table_s4_9gsc_replication_and_nct03107780_admixture.tex}
+\input{tables/table_s5_architectural_diagnostics_and_hardware_audit.tex}
+
+\end{document}

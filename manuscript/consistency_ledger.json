@@ -1,0 +1,74 @@
+{
+  "generated_by": "scripts/11_build_manuscript_tables_and_consistency_check.py",
+  "total_native_bf16_gpu_runtime_sec": 5464.4,
+  "citations_verified_count": 16,
+  "tables": [
+    {
+      "stem": "table_s1_gbo_ifng_horizon_and_lopo_ablation",
+      "n_rows": 13,
+      "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s1_gbo_ifng_horizon_and_lopo_ablation.csv",
+      "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s1_gbo_ifng_horizon_and_lopo_ablation.md",
+      "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s1_gbo_ifng_horizon_and_lopo_ablation.tex"
+    },
+    {
+      "stem": "table_s2_cart_15drug_bbb_3body_reranking",
+      "n_rows": 15,
+      "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s2_cart_15drug_bbb_3body_reranking.csv",
+      "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s2_cart_15drug_bbb_3body_reranking.md",
+      "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s2_cart_15drug_bbb_3body_reranking.tex"
+    },
+    {
+      "stem": "table_s3_k27m_isogenic_and_dipgxiii_drugs",
+      "n_rows": 11,
+      "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.csv",
+      "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.md",
+      "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.tex"
+    },
+    {
+      "stem": "table_s4_9gsc_replication_and_nct03107780_admixture",
+      "n_rows": 22,
+      "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.csv",
+      "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.md",
+      "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.tex"
+    },
+    {
+      "stem": "table_s5_architectural_diagnostics_and_hardware_audit",
+      "n_rows": 17,
+      "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.csv",
+      "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.md",
+      "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.tex"
+    }
+  ],
+  "key_invariants": {
+    "v2_e1_ar2048_gw": 0.0693,
+    "v2_e1_meanshift_gw": 0.182,
+    "v2_e1_p_ar2048_vs_ms": 1.4901161193847656e-07,
+    "v3c_mass_logit_lopo_gw": 0.185,
+    "v3c_mass_logit_lopo_auc": 0.792,
+    "v3c_mass_logit_wins": 27,
+    "v3c_mass_logit_p_vs_ms": 1.4901161193847656e-08,
+    "v3c_sentinel_pin_gw": 0.1834,
+    "v4a_gsc9_ar512_panel": -0.2898,
+    "v4a_gsc9_signed_prob_panel": 0.2311,
+    "v4a_gsc9_p_panel": 0.01171875,
+    "v4a_gsc9_p_auc": 0.0078125,
+    "v4b_nct_raw_panel": -0.1891,
+    "v4b_nct_purified_panel": 0.1227,
+    "v4b_nct_projected_panel": -0.4745,
+    "v4b_nct_raw_cdkn1a": -3.024,
+    "v4b_nct_purified_cdkn1a": 3.516,
+    "v4c_gbo_m4_gw": 0.2469,
+    "v4c_gbo_m3_gw": 0.2415,
+    "v4c_gbo_m4_auc": 0.879,
+    "v4c_gbo_p_m4_vs_m3": 1.5929341316223145e-05,
+    "v4c_gbo_w_ml_x_open": 0.00616,
+    "v4c_nct_m4_gw": 0.2408,
+    "v4c_nct_m3b_gw": 0.2404,
+    "v4c_nct_p_m4_vs_m3b": 0.84375,
+    "v5_nct_m3c_purified_gw": 0.043,
+    "v5_nct_m4c_noctrl_gw": 0.0559,
+    "v5_nct_m4b_purified_hybrid_gw": 0.2409,
+    "v5_nct_m4b_purified_hybrid_panel": -0.1015,
+    "v5_nct_p_m4b_vs_m3b_gw": 0.640625
+  }
+}
