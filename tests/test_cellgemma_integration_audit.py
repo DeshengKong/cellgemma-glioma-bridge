@@ -313,6 +313,39 @@ def test_v5_standalone_release_and_submission_portal_pack() -> None:
         assert fp.exists() and fp.stat().st_size > 1500, f"Missing portal upload file: {fp}"
 
 
+def test_v6_exact_ezh1_ezh2_random_ablation_and_calibrated_wording() -> None:
+    v6_path = REPO_ROOT / "results" / "cellgemma_v6_ezh1_ezh2_and_random_ablation.json"
+    assert v6_path.exists() and v6_path.stat().st_size > 2000
+    v6 = json.loads(v6_path.read_text(encoding="utf-8"))
+    assert v6["precision"] == "bfloat16_native_zero_quantization"
+
+    # V6-A: Exact GEO-matched GSE293771 EZH1 + EZH2 double knockdown
+    v6a = v6["V6A_exact_ezh1_ezh2_isogenic_k27m"]
+    assert abs(v6a["obs_cosine_K27M_vs_K27WT"] - 0.5466) < 1e-3
+    assert v6a["ar1024_mean_vec"]["cosine_K27M_vs_K27WT"] > 0.90
+    assert v6a["ar1024_mean_vec"]["n_signflip_both_signs_correct"] == 0
+    assert v6a["logit_raw"]["cosine_K27M_vs_K27WT"] > 0.75
+    assert v6a["logit_raw"]["signflip_both_signs_correct"] < 0.25
+
+    # V6-B: 5-seed matched-exposure random deletion negative control on NCT03107780
+    v6b = v6["V6B_nct03107780_matched_random_deletion_control"]
+    assert v6b["n_random_seeds"] == 5
+    rp = v6b["matched_random_deletion_pooled"]
+    assert rp["signed_prob_050_panel_mean"] < 0.0
+    assert rp["mean_cdkn1a_raw_logit"] < 0.0
+    assert rp["wilcoxon_p_host_filtered_vs_random_cdkn1a"] < 0.01
+    assert rp["wilcoxon_p_host_filtered_vs_random_gdf15"] < 0.02
+
+    # Calibrated wording audit: zero hype terms & updated exact v6 findings in public manuscript
+    for fname in ("cellgemma_gliostate_brief_comm.md", "cellgemma_gliostate_brief_comm.tex"):
+        txt = (REPO_ROOT / "manuscript" / fname).read_text(encoding="utf-8")
+        assert "breakthrough" not in txt.lower(), f"Uncalibrated hype word 'breakthrough' found in {fname}"
+        assert "indispensable" not in txt.lower(), f"Overclaimed word 'indispensable' found in {fname}"
+        assert "0.9440" in txt, f"Exact EZH1+EZH2 AR cosine 0.9440 missing in {fname}"
+        assert "0.0078" in txt, f"Matched random deletion CDKN1A p=0.0078 missing in {fname}"
+        assert "5,867.9" in txt, f"Updated cumulative GPU time 5,867.9 missing in {fname}"
+
+
 def test_locked_gliostate_repositories_untouched() -> None:
     locked_repos = [
         "gbm-vcc2026-chromatin-transfer",

@@ -11,8 +11,9 @@ V4-A (GSE280891),BT145 (TP53WT_GBM_3D_Gliomasphere),-0.2627,+0.6382 (SP),+0.0086
 V4-A (GSE280891),BT286 (TP53WT_GBM_3D_Gliomasphere),-0.3150,+0.6171 (SP),+0.0333 (ML),ML 0.5633; SP 0.5436 (AR 0.4448),+18.30 / +7.05 / +16.05
 V4-A Pooled (n=9 GSCs),"Wilcoxon p=0.0117 (SP panel), 0.0078 (ML AUC)",-0.2898,"+0.2311 (SP, 8/9)",--,ML 0.5453 (AR 0.4361),9/9 malignant CDKN1A > 0; HBMEC = -1.33
 V4-B NCT03107780 (n=8),Regime 1: Raw Surgical Biopsy Source:,--,-0.1891 (SP),+0.0284 (SP),SP 0.5823; Raw 0.5683,-3.02 (1/8) / +0.25 (4/8) / -5.28
-V4-B NCT03107780 (n=8),Regime 2: Admixture-Purified (-113 host genes),--,+0.1227 (SP),+0.0426 (SP),SP 0.5792; Raw 0.6004,+3.52 (4/8) / +3.53 (5/8) / +9.16
+V4-B NCT03107780 (n=8),"Regime 2: Host-Brain Gene Filter (-113 list, mean 19.1 removed)",--,+0.1227 (SP),+0.0426 (SP),SP 0.5792; Raw 0.6004,+3.52 (4/8) / +3.53 (5/8) / +9.16
 V4-B NCT03107780 (n=8),Regime 3: Naive 50/50 GSC Centroid Blend,--,-0.4745 (SP),+0.0244 (SP),SP 0.5507; Raw 0.5604,-0.22 (4/8) / +0.89 (5/8) / +10.52
+V6-B Random Null (n=8),"Matched Random Del. (5 seeds, mean k=19.1 top-1000 genes)",--,-0.1232 ± 0.0786 (p=0.195),+0.0253 (SP),--,-3.15 (p=0.0078) / +0.81 / -4.95 (p=0.0156)
 V4-C NCT03107780 LOPO,Baseline: Mean Shift (Tahoe),-0.0885,--,0.0120,0.5315,--
 V4-C NCT03107780 LOPO,M1: CellGemma Mass-Logit Raw LOPO,--,-0.1338,0.0252 ± 0.0274,0.5414,w_ctrl=+0.0000
 V4-C NCT03107780 LOPO,M2: GlioState Baseline + cis-ATAC Only,--,-0.0955,0.2393 ± 0.1155,0.8276,w_ctrl=-0.0206

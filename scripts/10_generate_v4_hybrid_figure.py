@@ -17,6 +17,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 V4_PATH = ROOT / "results" / "cellgemma_v4_admixture_and_hybrid_results.json"
+V6_PATH = ROOT / "results" / "cellgemma_v6_ezh1_ezh2_and_random_ablation.json"
 FIG_DIR = ROOT / "figures"
 
 OI = {
@@ -117,16 +118,25 @@ def build_figure4(v4: dict) -> dict:
     ax_a.legend(loc="upper right", frameon=True, facecolor="#FFFFFF", fontsize=6.5)
 
     # =========================================================================
-    # Panel B: V4-B — Causal Surgical Admixture Purification on NCT03107780 (n=8)
+    # Panel B: V4-B + V6-B — Host-Brain Prompt Filtering vs. Matched Random Deletion (n=8)
     # =========================================================================
     v4b = v4["V4B_nct03107780_causal_admixture_purification"]
+    v6b = json.loads(V6_PATH.read_text(encoding="utf-8"))["V6B_nct03107780_matched_random_deletion_control"]
+    rand_pool = v6b["matched_random_deletion_pooled"]
+    rand_dict = {
+        "mean_cdkn1a_raw_logit": rand_pool["mean_cdkn1a_raw_logit"],
+        "mean_mdm2_raw_logit": rand_pool["mean_mdm2_raw_logit"],
+        "mean_gdf15_raw_logit": rand_pool["mean_gdf15_raw_logit"],
+        "signed_prob_050_panel": rand_pool["signed_prob_050_panel_mean"],
+    }
     regimes = [
-        ("1. Raw Surgical\nBiopsy Source:", v4b["regime_1_raw_surgical_biopsy"]),
-        (f"2. Admixture-Purified\n(−{v4b['n_excluded_admixture_genes']} host genes)", v4b["regime_2_admixture_purified_source"]),
-        ("3. Naive 50/50\nGSC Projection", v4b["regime_3_malignant_gsc_projected_source"]),
+        ("1. Raw Surgical\nBiopsy", v4b["regime_1_raw_surgical_biopsy"]),
+        (f"2. Random Del.\n(5 seeds, k̄={v6b['mean_k_removed_from_top1000_source']:.1f})", rand_dict),
+        (f"3. Host-Gene Filter\n(−{v4b['n_excluded_admixture_genes']}, k̄={v6b['mean_k_removed_from_top1000_source']:.1f})", v4b["regime_2_admixture_purified_source"]),
+        ("4. Naive 50/50\nGSC Blend", v4b["regime_3_malignant_gsc_projected_source"]),
     ]
     x_b = np.arange(len(regimes))
-    wb = 0.24
+    wb = 0.22
     cdkn1a_b = [r["mean_cdkn1a_raw_logit"] for _, r in regimes]
     mdm2_b = [r["mean_mdm2_raw_logit"] for _, r in regimes]
     gdf15_b = [r["mean_gdf15_raw_logit"] for _, r in regimes]
@@ -142,7 +152,7 @@ def build_figure4(v4: dict) -> dict:
             h = bar.get_height()
             offset = 0.45 if h >= 0 else -0.45
             ax_b.text(bar.get_x() + bar.get_width() / 2, h + offset,
-                      f"{h:+.1f}", ha="center", va="bottom" if h >= 0 else "top", fontsize=6.5, fontweight="bold")
+                      f"{h:+.1f}", ha="center", va="bottom" if h >= 0 else "top", fontsize=6.1, fontweight="bold")
 
     ax_b2 = ax_b.twinx()
     ax_b2.spines["top"].set_visible(False)
@@ -150,36 +160,37 @@ def build_figure4(v4: dict) -> dict:
     ax_b2.spines["right"].set_color(OI["vermilion"])
     ax_b2.tick_params(axis="y", colors=OI["vermilion"])
     ax_b2.grid(False)
-    ax_b2.plot(x_b, pan_sp_b, color=OI["vermilion"], marker="D", markersize=7.5, linewidth=2.0,
+    ax_b2.plot(x_b, pan_sp_b, color=OI["vermilion"], marker="D", markersize=7.0, linewidth=1.9,
                label="TP53/P4 Panel r (Signed-Prob, right)")
-    badge_offsets = [(0.02, 0.12), (-0.16, 0.11), (0.0, -0.11)]
+    badge_offsets = [(0.02, 0.14), (0.0, 0.15), (-0.08, 0.14), (-0.06, -0.13)]
     for (xi, yi), (dx, dy) in zip(zip(x_b, pan_sp_b), badge_offsets):
         ax_b2.annotate(
-            f"panel r = {yi:+.3f}",
+            f"r={yi:+.3f}",
             xy=(xi, yi),
             xytext=(xi + dx, yi + dy),
             ha="center",
             va="center",
-            fontsize=6.9,
+            fontsize=6.5,
             fontweight="bold",
             color=OI["vermilion"],
-            bbox=dict(boxstyle="round,pad=0.2", facecolor="#FFF5F2", edgecolor=OI["vermilion"], linewidth=0.6),
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFF5F2", edgecolor=OI["vermilion"], linewidth=0.6),
             arrowprops=dict(arrowstyle="-", color=OI["vermilion"], linewidth=0.8),
         )
 
     ax_b.set_xticks(x_b)
-    ax_b.set_xticklabels([name for name, _ in regimes], fontsize=7.2)
-    ax_b.set_ylim(-8.5, 14.8)
-    ax_b2.set_ylim(-0.70, 0.48)
+    ax_b.set_xticklabels([name for name, _ in regimes], fontsize=6.7)
+    ax_b.set_ylim(-8.5, 15.2)
+    ax_b2.set_ylim(-0.72, 0.50)
     ax_b.set_ylabel("Mean Canonical TP53 Log-Odds (log P(+) − log P(−))")
     ax_b2.set_ylabel("Zero-Shot TP53/P4 Panel Pearson r (n=8)", color=OI["vermilion"])
     ax_b.set_title(
-        f"B. Causal Surgical Admixture Purification on NCT03107780 (n={v4b['n_patients']} Clinical Biopsies)\n"
-        f"Purging Host-Brain Genes Flips CDKN1A (−3.0 -> +3.5) & Panel (−0.19 -> +0.12); Naive GSC Blend Fails (−0.47)"
+        f"B. Host-Gene Prompt Filtering vs. Matched Random Deletion (NCT03107780, n={v4b['n_patients']})\n"
+        f"vs. Random Null: CDKN1A p={rand_pool['wilcoxon_p_host_filtered_vs_random_cdkn1a']:.4f} (8/8), "
+        f"GDF15 p={rand_pool['wilcoxon_p_host_filtered_vs_random_gdf15']:.4f} (7/8); Panel p={rand_pool['wilcoxon_p_host_filtered_vs_random_panel']:.3f}"
     )
     h1, lab1 = ax_b.get_legend_handles_labels()
     h2, lab2 = ax_b2.get_legend_handles_labels()
-    ax_b.legend(h1 + h2, lab1 + lab2, loc="upper left", frameon=True, facecolor="#FFFFFF", fontsize=6.3)
+    ax_b.legend(h1 + h2, lab1 + lab2, loc="upper left", frameon=True, facecolor="#FFFFFF", fontsize=6.0)
 
     # =========================================================================
     # Panel C: V4-C(a) — GSE185213 (n=27 Surgical GBOs) Strict LOPO-CV Ablation
@@ -225,7 +236,7 @@ def build_figure4(v4: dict) -> dict:
     ax_c.set_ylabel("Strict LOPO-CV Genome-Wide Pearson Δ (n=27 GBOs)")
     ax_c.set_title(
         f"C. GSE185213 Surgical GBM Organoids (n=27, IFN-γ): Strict LOPO-CV Nested Ablation\n"
-        f"Bilinear Hybrid v4 (r={gws_c[-1]:.4f}, AUC={aucs_c[-1]:.3f}) Beats BOTH CellGemma & cis-ATAC Alone"
+        f"Bilinear Hybrid v4 (r={gws_c[-1]:.4f}, AUC={aucs_c[-1]:.3f}): Modest Consistent Gain over M3 (+0.0054 r, 23/27)"
     )
     ax_c.text(
         0.02, 0.03,
@@ -287,14 +298,14 @@ def build_figure4(v4: dict) -> dict:
         0.02, 0.025,
         "Honest NCT03107780 Audit: Bulk LOPO GW jump (0.025 -> 0.241) is driven by\n"
         "ctrl_expr homeostasis (-0.0206) + cis-ATAC (+0.0033); M4 ≈ M3b (p=0.844;\n"
-        "Regime-2 sensitivity M4b=0.241 vs M3b, p=0.641). Patient Multiome needed.",
+        "Regime-2 sensitivity M4b=0.241 vs M3b, p=0.641). Patient-matched multiomics warranted.",
         transform=ax_d.transAxes, fontsize=6.4, va="bottom",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#FFF8F0", edgecolor=OI["orange"], linewidth=0.7),
     )
-    ax_d.legend(loc="center right", bbox_to_anchor=(0.99, 0.27), frameon=True, facecolor="#FFFFFF", fontsize=6.4)
+    ax_d.legend(loc="center right", bbox_to_anchor=(0.99, 0.56), frameon=True, facecolor="#FFFFFF", fontsize=6.4)
 
     fig.suptitle(
-        "CellGemma–GlioState v4 (Native BF16): 9-GSC Replication, Causal Surgical Admixture Purification, and Bilinear cis-ATAC Hybrid",
+        "CellGemma–GlioState v4/v6 (Native BF16): 9-GSC Replication, Host-Brain Prompt Filtering, and Bilinear cis-ATAC Hybrid",
         fontsize=10.8, fontweight="bold",
     )
 

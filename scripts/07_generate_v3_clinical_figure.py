@@ -158,7 +158,7 @@ def build_figure3(v3: dict, v2: dict) -> dict:
         "Mass-Logit\nτ=0.25 LOPO\n(3.6s/GBO)",
         "Mean Shift\nBaseline\n(Parse PBMC)",
         "Signed-Prob\nτ=0.50 LOPO\n(26/27 wins)",
-        "Mass-Logit v2\nτ=0.50 LOPO\n(27/27 wins!)",
+        "Mass-Logit v2\nτ=0.50 LOPO\n(27/27 wins)",
     ]
     gw_c = [
         e1_v2["mean_pearson_gw_ar2048"],

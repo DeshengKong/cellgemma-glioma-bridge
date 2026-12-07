@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Chromatin-Gated Logit Distillation and Surgical Admixture Purification Bridge Virtual-Cell Foundation Models to Primary Human Glioma"
 message: "If you use this benchmark suite, CGR-Logit v2, or Bilinear Hybrid v4 code/outputs, please cite this repository."
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/DeshengKong/cellgemma-glioma-bridge"

@@ -1,7 +1,7 @@
 % Auto-generated from verified v2/v3/v4 native bfloat16 JSON outputs
 \begin{table}[htbp]
 \centering
-\caption{Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task\_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v5).}
+\caption{Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task\_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v6).}
 \label{tab:table_s5_architectural_diagnostics_and_hardware_audit}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrr}
@@ -25,6 +25,7 @@ Hardware v2 Stage B & NVIDIA L4 (22.03 GB) & Runtime = 1962.8 s (peak 19.06 GB) 
 Hardware v3 Clinical & NVIDIA L4 (22.03 GB) & Runtime = 434.5 s (peak 17.6 GB) & bfloat16\_native\_zero\_quantization \\
 Hardware v4 Causal/Hybrid & NVIDIA L4 (22.03 GB) & Runtime = 476.9 s (peak 16.96 GB) & bfloat16\_native\_zero\_quantization \\
 Hardware v5 Regime-2 Sens. & Tesla T4 (14.56 GB, High-RAM) & Runtime = 550.7 s (peak 12.13 GB) & bfloat16\_native\_zero\_quantization\_cpu\_offload \\
+Hardware v6 Exact EZH1/2 \& Null & NVIDIA A100-SXM4-40GB (39.49 GB) & Runtime = 403.6 s (peak 17.26 GB) & bfloat16\_native\_zero\_quantization \\
 \bottomrule
 \end{tabular}}
 \end{table}

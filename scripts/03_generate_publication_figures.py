@@ -21,6 +21,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RES_V2_PATH = ROOT / "results" / "cellgemma_v2_bf16_and_logit_results.json"
+RES_V6_PATH = ROOT / "results" / "cellgemma_v6_ezh1_ezh2_and_random_ablation.json"
 FIG_DIR = ROOT / "figures"
 
 OI = {
@@ -276,37 +277,50 @@ def build_figure2(data: dict) -> dict:
         f"AR-512 ρ = {e2['spearman_loocv7_1body_vs_3body_ar2048']:+.3f}"
     )
 
-    # --- Panel C: Isogenic SF8628 H3K27M vs H3-WT (Native bf16, n=3 Replicates, AR-1024 vs CGR-Logit) ---
+    # --- Panel C: Isogenic SF8628 H3K27M vs H3-WT (Native bf16, Exact-Matched EZH1+EZH2 + Subunit & Single KDs) ---
     e3 = data["E3_isogenic_k27m_prc2ko_v2"]
+    v6a = json.loads(RES_V6_PATH.read_text(encoding="utf-8"))["V6A_exact_ezh1_ezh2_isogenic_k27m"]
     kd_rows = e3["single_kd_genotype_invariance"]
-    x_cats = ["PRC2-KO\n(EZH2+SUZ12)"] + [r["perturbation"].replace("KD_", "KD ") for r in kd_rows]
-    ar_vals = [e3["ar2048_prc2ko_mean_vec_cosine"]] + [r["ar2048_mean_vec_cosine"] for r in kd_rows]
-    ar_rep_sds = [e3["ar2048_prc2ko_cosine_sd"]] + [r["ar2048_cosine_sd"] for r in kd_rows]
-    lg_vals = [e3["logit_bridge_prc2ko_cosine"]] + [r["logit_bridge_cosine"] for r in kd_rows]
+    x_cats = [
+        "PRC2-KO\n(EZH1+EZH2\nGEO Exact)",
+        "PRC2 Ctrl\n(EZH2+SUZ12)",
+    ] + [r["perturbation"].replace("KD_", "KD ") for r in kd_rows]
+    ar_vals = [
+        v6a["ar1024_mean_vec"]["cosine_K27M_vs_K27WT"],
+        e3["ar2048_prc2ko_mean_vec_cosine"],
+    ] + [r["ar2048_mean_vec_cosine"] for r in kd_rows]
+    ar_rep_sds = [
+        v6a["ar1024_per_rep_cosine_sd"],
+        e3["ar2048_prc2ko_cosine_sd"],
+    ] + [r["ar2048_cosine_sd"] for r in kd_rows]
+    lg_vals = [
+        v6a["logit_raw"]["cosine_K27M_vs_K27WT"],
+        e3["logit_bridge_prc2ko_cosine"],
+    ] + [r["logit_bridge_cosine"] for r in kd_rows]
 
     x_c = np.arange(len(x_cats))
     w = 0.34
-    ax_c.axhline(e3["obs_cosine_K27M_vs_K27WT"], color=OI["vermilion"], linestyle="--", linewidth=1.6,
-                 label=f"Observed Experimental PRC2-KO Cosine ({e3['obs_cosine_K27M_vs_K27WT']:.3f})")
+    ax_c.axhline(v6a["obs_cosine_K27M_vs_K27WT"], color=OI["vermilion"], linestyle="--", linewidth=1.6,
+                 label=f"Observed Experimental EZH1/EZH2 DKO Cosine ({v6a['obs_cosine_K27M_vs_K27WT']:.3f})")
     ax_c.bar(x_c - w / 2, ar_vals, width=w, yerr=ar_rep_sds, capsize=3, color=OI["blue"], edgecolor=OI["black"], linewidth=0.55,
              label="CellGemma AR-1024 (n=3 Reps Mean ± SD)")
     ax_c.bar(x_c + w / 2, lg_vals, width=w, color=OI["skyblue"], hatch="//", edgecolor=OI["black"], linewidth=0.55,
              label="CGR-Logit Bridge (Full 18.2K Vocab)")
 
     for xi, av, lv in zip(x_c, ar_vals, lg_vals):
-        ax_c.text(xi - w / 2, av + 0.025, f"{av:.2f}", ha="center", fontsize=6.7, fontweight="bold", color=OI["blue"])
-        ax_c.text(xi + w / 2, lv + 0.025, f"{lv:.2f}", ha="center", fontsize=6.7, fontweight="bold", color=OI["black"])
+        ax_c.text(xi - w / 2, av + 0.025, f"{av:.2f}", ha="center", fontsize=6.4, fontweight="bold", color=OI["blue"])
+        ax_c.text(xi + w / 2, lv + 0.025, f"{lv:.2f}", ha="center", fontsize=6.4, fontweight="bold", color=OI["black"])
 
     ax_c.set_xticks(x_c)
-    ax_c.set_xticklabels(x_cats, fontsize=7.3)
+    ax_c.set_xticklabels(x_cats, fontsize=6.5)
     ax_c.set_ylim(0.0, 1.15)
     ax_c.set_ylabel("Cosine Similarity Between Isogenic H3K27M & H3-WT Shifts")
     ax_c.set_title(
-        f"C. Persistent H3K27M vs H3-WT Collinear Collapse (Native bf16, n={e3['n_replicates']} Reps)\n"
-        f"Obs. Flips: {e3['n_obs_k27m_vs_wt_sign_flips']}/{e3['n_active_prc2_genes_gt_025']} ({e3['frac_obs_sign_flip']*100:.1f}%) | "
-        f"Both-Sign Acc: AR {e3['ar2048_signflip_both_signs_correct']*100:.1f}% vs Logit {e3['logit_bridge_signflip_both_signs_correct']*100:.1f}%"
+        f"C. Persistent H3K27M vs H3-WT Collinear Collapse (GSE293771 Exact EZH1+EZH2, n=3 Reps)\n"
+        f"Obs. Flips: {v6a['n_obs_k27m_vs_wt_sign_flips']}/{v6a['n_active_prc2_genes_gt_025']} ({v6a['frac_obs_sign_flip']*100:.1f}%) | "
+        f"Exact EZH1+EZH2 Both-Sign Acc: AR {v6a['ar1024_mean_vec']['signflip_both_signs_correct']*100:.1f}% (0/19) vs Logit {v6a['logit_raw']['signflip_both_signs_correct']*100:.1f}% (3/19)"
     )
-    ax_c.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", fontsize=6.8)
+    ax_c.legend(loc="lower right", frameon=True, facecolor="#FFFFFF", fontsize=6.6)
 
     # --- Panel D: Full-Horizon 10-Decoder Scale Span (13.4x) + Short-Sequence OOD & 8-Slot Diagnostic ---
     dec_rows = data["E4_architectural_diagnostics_v2"]["cross_decoder_sensitivity"]

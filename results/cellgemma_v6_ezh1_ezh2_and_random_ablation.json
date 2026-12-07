@@ -1,0 +1,517 @@
+{
+  "schema_version": "cellgemma_v6_ezh1_ezh2_and_random_ablation_v1",
+  "model_id": "google/cellgemma-e4b",
+  "precision": "bfloat16_native_zero_quantization",
+  "hardware": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 39.49,
+    "peak_vram_gb": 17.26
+  },
+  "V6A_exact_ezh1_ezh2_isogenic_k27m": {
+    "intervention_matched_geo": "EZH1 + EZH2 double knockdown (exact match to GSE293771 CRISPR EZH1/EZH2 co-deletion, PMID 40287708)",
+    "n_active_prc2_genes_gt_025": 297,
+    "n_obs_k27m_vs_wt_sign_flips": 19,
+    "frac_obs_sign_flip": 0.064,
+    "obs_cosine_K27M_vs_K27WT": 0.5466,
+    "ar1024_per_rep_cosines": [
+      0.8735,
+      0.8614,
+      0.8714
+    ],
+    "ar1024_per_rep_cosine_mean": 0.8688,
+    "ar1024_per_rep_cosine_sd": 0.0053,
+    "ar1024_mean_gen_tokens": 1024.0,
+    "ar1024_frac_hit_eos": 0.0,
+    "ar1024_mean_vec": {
+      "cosine_K27M_vs_K27WT": 0.944,
+      "signflip_pred_flip_rate": 0.0,
+      "signflip_both_signs_correct": 0.0,
+      "n_signflip_both_signs_correct": 0,
+      "interaction_diff_pearson": 0.0855,
+      "pearson_k27m_gw": 0.0304,
+      "pearson_k27wt_gw": 0.0259
+    },
+    "logit_raw": {
+      "cosine_K27M_vs_K27WT": 0.7743,
+      "signflip_pred_flip_rate": 0.2105,
+      "signflip_both_signs_correct": 0.1579,
+      "n_signflip_both_signs_correct": 3,
+      "interaction_diff_pearson": 0.0358,
+      "pearson_k27m_gw": 0.009,
+      "pearson_k27wt_gw": 0.0205
+    },
+    "mass_logit_050": {
+      "cosine_K27M_vs_K27WT": 0.3484,
+      "signflip_pred_flip_rate": 0.1579,
+      "signflip_both_signs_correct": 0.1579,
+      "n_signflip_both_signs_correct": 3,
+      "interaction_diff_pearson": 0.04,
+      "pearson_k27m_gw": 0.0605,
+      "pearson_k27wt_gw": 0.0099
+    },
+    "signed_prob_050": {
+      "cosine_K27M_vs_K27WT": 0.3908,
+      "signflip_pred_flip_rate": 0.1579,
+      "signflip_both_signs_correct": 0.1579,
+      "n_signflip_both_signs_correct": 3,
+      "interaction_diff_pearson": 0.047,
+      "pearson_k27m_gw": 0.0595,
+      "pearson_k27wt_gw": 0.0193
+    },
+    "single_kd_diagnostics": {
+      "KD_EZH1": {
+        "logit_raw_cosine": 0.9405,
+        "mass_logit_050_cosine": 0.466
+      },
+      "KD_EZH2": {
+        "logit_raw_cosine": 0.7491,
+        "mass_logit_050_cosine": 0.3056
+      }
+    },
+    "elapsed_sec": 299.16
+  },
+  "V6B_nct03107780_matched_random_deletion_control": {
+    "n_patients": 8,
+    "n_random_seeds": 5,
+    "random_seeds": [
+      20261221,
+      20261222,
+      20261223,
+      20261224,
+      20261225
+    ],
+    "per_patient_matched_k_removed": [
+      {
+        "patient_id": "6714",
+        "n_host_genes_in_raw_top1000_source": 26,
+        "n_host_genes_in_raw_top1000_base": 26
+      },
+      {
+        "patient_id": "7059",
+        "n_host_genes_in_raw_top1000_source": 23,
+        "n_host_genes_in_raw_top1000_base": 23
+      },
+      {
+        "patient_id": "7259",
+        "n_host_genes_in_raw_top1000_source": 18,
+        "n_host_genes_in_raw_top1000_base": 18
+      },
+      {
+        "patient_id": "8420",
+        "n_host_genes_in_raw_top1000_source": 11,
+        "n_host_genes_in_raw_top1000_base": 11
+      },
+      {
+        "patient_id": "0762",
+        "n_host_genes_in_raw_top1000_source": 21,
+        "n_host_genes_in_raw_top1000_base": 21
+      },
+      {
+        "patient_id": "0120",
+        "n_host_genes_in_raw_top1000_source": 12,
+        "n_host_genes_in_raw_top1000_base": 12
+      },
+      {
+        "patient_id": "0121",
+        "n_host_genes_in_raw_top1000_source": 25,
+        "n_host_genes_in_raw_top1000_base": 24
+      },
+      {
+        "patient_id": "0059",
+        "n_host_genes_in_raw_top1000_source": 17,
+        "n_host_genes_in_raw_top1000_base": 17
+      }
+    ],
+    "mean_k_removed_from_top1000_source": 19.12,
+    "regime1_raw_parity_check": {
+      "signed_prob_050_panel": -0.1923,
+      "mass_logit_050_panel": -0.239,
+      "signed_prob_050_gw": 0.0282,
+      "signed_prob_050_auc": 0.581,
+      "mean_cdkn1a_raw_logit": -3.014,
+      "mean_mdm2_raw_logit": 0.224,
+      "mean_gdf15_raw_logit": -5.419,
+      "n_patients_positive_cdkn1a": 1,
+      "n_patients_positive_mdm2": 4,
+      "per_patient_sp_panel": [
+        -0.107,
+        0.1042,
+        -0.5717,
+        -0.6023,
+        0.2842,
+        0.0039,
+        -0.6824,
+        0.0325
+      ],
+      "per_patient_cdkn1a": [
+        -8.891,
+        -9.276,
+        -0.741,
+        2.676,
+        -4.006,
+        -1.119,
+        -2.665,
+        -0.087
+      ],
+      "per_patient_mdm2": [
+        -4.297,
+        -2.525,
+        6.165,
+        5.762,
+        1.119,
+        1.568,
+        -3.54,
+        -2.462
+      ],
+      "per_patient_gdf15": [
+        -12.485,
+        -17.619,
+        -2.428,
+        -6.394,
+        10.431,
+        -6.698,
+        -13.322,
+        5.163
+      ]
+    },
+    "regime2_host_filtered_parity_check": {
+      "signed_prob_050_panel": 0.1266,
+      "mass_logit_050_panel": 0.0908,
+      "signed_prob_050_gw": 0.0424,
+      "signed_prob_050_auc": 0.5788,
+      "mean_cdkn1a_raw_logit": 3.488,
+      "mean_mdm2_raw_logit": 3.625,
+      "mean_gdf15_raw_logit": 9.152,
+      "n_patients_positive_cdkn1a": 4,
+      "n_patients_positive_mdm2": 5,
+      "per_patient_sp_panel": [
+        -0.8207,
+        0.8164,
+        0.0712,
+        -0.5812,
+        0.6301,
+        0.3402,
+        0.5271,
+        0.03
+      ],
+      "per_patient_cdkn1a": [
+        -4.481,
+        -0.802,
+        8.582,
+        13.444,
+        0.314,
+        12.231,
+        -1.342,
+        -0.038
+      ],
+      "per_patient_mdm2": [
+        -0.981,
+        -2.146,
+        3.77,
+        10.694,
+        11.002,
+        7.668,
+        1.346,
+        -2.351
+      ],
+      "per_patient_gdf15": [
+        9.362,
+        7.815,
+        10.52,
+        9.905,
+        12.611,
+        12.043,
+        5.939,
+        5.024
+      ]
+    },
+    "matched_random_deletion_pooled": {
+      "signed_prob_050_panel_mean": -0.1232,
+      "signed_prob_050_panel_sd_across_seeds": 0.0786,
+      "mass_logit_050_panel_mean": -0.1618,
+      "signed_prob_050_gw_mean": 0.0253,
+      "mean_cdkn1a_raw_logit": -3.152,
+      "mean_mdm2_raw_logit": 0.805,
+      "mean_gdf15_raw_logit": -4.954,
+      "per_patient_mean_sp_panel": [
+        0.0499,
+        0.0423,
+        -0.3843,
+        -0.6141,
+        0.1955,
+        0.1144,
+        -0.4239,
+        0.0342
+      ],
+      "n_patients_host_filtered_beats_random_panel": 6,
+      "wilcoxon_p_host_filtered_vs_random_panel": 0.1953125,
+      "wilcoxon_p_random_vs_raw_panel": 0.25,
+      "wilcoxon_p_host_filtered_vs_random_cdkn1a": 0.0078125,
+      "wilcoxon_p_host_filtered_vs_random_gdf15": 0.015625
+    },
+    "per_seed_random_summaries": [
+      {
+        "signed_prob_050_panel": -0.139,
+        "mass_logit_050_panel": -0.1962,
+        "signed_prob_050_gw": 0.0259,
+        "signed_prob_050_auc": 0.5793,
+        "mean_cdkn1a_raw_logit": -3.297,
+        "mean_mdm2_raw_logit": 0.548,
+        "mean_gdf15_raw_logit": -5.418,
+        "n_patients_positive_cdkn1a": 1,
+        "n_patients_positive_mdm2": 4,
+        "per_patient_sp_panel": [
+          0.1644,
+          0.0401,
+          -0.4221,
+          -0.612,
+          0.1946,
+          0.1232,
+          -0.6329,
+          0.0325
+        ],
+        "per_patient_cdkn1a": [
+          -9.62,
+          -10.015,
+          -1.038,
+          1.543,
+          -4.013,
+          -0.547,
+          -1.341,
+          -1.348
+        ],
+        "per_patient_mdm2": [
+          -4.245,
+          -1.976,
+          5.806,
+          5.942,
+          0.925,
+          2.609,
+          -2.388,
+          -2.286
+        ],
+        "per_patient_gdf15": [
+          -11.249,
+          -18.538,
+          -2.163,
+          -8.324,
+          10.479,
+          -6.563,
+          -12.169,
+          5.183
+        ],
+        "seed": 20261221
+      },
+      {
+        "signed_prob_050_panel": -0.005,
+        "mass_logit_050_panel": -0.0694,
+        "signed_prob_050_gw": 0.0251,
+        "signed_prob_050_auc": 0.5787,
+        "mean_cdkn1a_raw_logit": -3.056,
+        "mean_mdm2_raw_logit": 1.125,
+        "mean_gdf15_raw_logit": -3.428,
+        "n_patients_positive_cdkn1a": 3,
+        "n_patients_positive_mdm2": 4,
+        "per_patient_sp_panel": [
+          -0.1196,
+          0.2343,
+          -0.2737,
+          -0.6234,
+          0.3034,
+          0.4129,
+          -0.0015,
+          0.0273
+        ],
+        "per_patient_cdkn1a": [
+          -7.74,
+          -9.132,
+          -1.27,
+          1.604,
+          -3.752,
+          2.843,
+          -7.291,
+          0.29
+        ],
+        "per_patient_mdm2": [
+          -3.865,
+          -2.781,
+          7.168,
+          6.839,
+          1.529,
+          2.858,
+          -0.291,
+          -2.46
+        ],
+        "per_patient_gdf15": [
+          -11.021,
+          -15.984,
+          -2.145,
+          -7.724,
+          10.841,
+          -5.329,
+          -2.853,
+          6.79
+        ],
+        "seed": 20261222
+      },
+      {
+        "signed_prob_050_panel": -0.0806,
+        "mass_logit_050_panel": -0.0911,
+        "signed_prob_050_gw": 0.0246,
+        "signed_prob_050_auc": 0.5712,
+        "mean_cdkn1a_raw_logit": -4.481,
+        "mean_mdm2_raw_logit": 0.482,
+        "mean_gdf15_raw_logit": -5.887,
+        "n_patients_positive_cdkn1a": 2,
+        "n_patients_positive_mdm2": 4,
+        "per_patient_sp_panel": [
+          0.0588,
+          0.0631,
+          -0.4688,
+          -0.6029,
+          0.6504,
+          0.1083,
+          -0.4789,
+          0.0253
+        ],
+        "per_patient_cdkn1a": [
+          -12.734,
+          -8.329,
+          0.125,
+          1.209,
+          -8.96,
+          -0.67,
+          -6.046,
+          -0.443
+        ],
+        "per_patient_mdm2": [
+          -5.894,
+          -1.587,
+          6.406,
+          5.447,
+          1.923,
+          2.142,
+          -2.015,
+          -2.568
+        ],
+        "per_patient_gdf15": [
+          -13.066,
+          -16.243,
+          -1.187,
+          -9.869,
+          6.314,
+          -7.311,
+          -10.948,
+          5.213
+        ],
+        "seed": 20261223
+      },
+      {
+        "signed_prob_050_panel": -0.1494,
+        "mass_logit_050_panel": -0.2131,
+        "signed_prob_050_gw": 0.0258,
+        "signed_prob_050_auc": 0.58,
+        "mean_cdkn1a_raw_logit": -2.495,
+        "mean_mdm2_raw_logit": 1.028,
+        "mean_gdf15_raw_logit": -5.554,
+        "n_patients_positive_cdkn1a": 2,
+        "n_patients_positive_mdm2": 4,
+        "per_patient_sp_panel": [
+          0.3068,
+          -0.1828,
+          -0.3103,
+          -0.5862,
+          0.0726,
+          0.0443,
+          -0.5739,
+          0.0341
+        ],
+        "per_patient_cdkn1a": [
+          -4.497,
+          -8.854,
+          -0.226,
+          1.874,
+          -3.641,
+          1.27,
+          -5.471,
+          -0.415
+        ],
+        "per_patient_mdm2": [
+          -0.185,
+          -0.25,
+          5.399,
+          6.092,
+          0.765,
+          2.208,
+          -3.768,
+          -2.04
+        ],
+        "per_patient_gdf15": [
+          -8.849,
+          -17.969,
+          -2.726,
+          -9.673,
+          9.632,
+          -5.605,
+          -15.018,
+          5.773
+        ],
+        "seed": 20261224
+      },
+      {
+        "signed_prob_050_panel": -0.2421,
+        "mass_logit_050_panel": -0.239,
+        "signed_prob_050_gw": 0.0252,
+        "signed_prob_050_auc": 0.5762,
+        "mean_cdkn1a_raw_logit": -2.431,
+        "mean_mdm2_raw_logit": 0.844,
+        "mean_gdf15_raw_logit": -4.48,
+        "n_patients_positive_cdkn1a": 2,
+        "n_patients_positive_mdm2": 4,
+        "per_patient_sp_panel": [
+          -0.1611,
+          0.057,
+          -0.4465,
+          -0.6459,
+          -0.2434,
+          -0.1167,
+          -0.4321,
+          0.0516
+        ],
+        "per_patient_cdkn1a": [
+          -6.577,
+          -5.796,
+          0.285,
+          4.298,
+          -4.117,
+          -0.856,
+          -6.131,
+          -0.553
+        ],
+        "per_patient_mdm2": [
+          -3.108,
+          -1.647,
+          6.472,
+          7.892,
+          0.258,
+          1.801,
+          -2.678,
+          -2.241
+        ],
+        "per_patient_gdf15": [
+          -9.202,
+          -16.585,
+          -1.215,
+          -3.327,
+          9.277,
+          -6.824,
+          -14.194,
+          6.228
+        ],
+        "seed": 20261225
+      }
+    ],
+    "elapsed_sec": 29.42
+  },
+  "total_elapsed_sec": 403.55
+}

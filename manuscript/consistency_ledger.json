@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/11_build_manuscript_tables_and_consistency_check.py",
-  "total_native_bf16_gpu_runtime_sec": 5464.4,
+  "total_native_bf16_gpu_runtime_sec": 5867.9,
   "citations_verified_count": 16,
   "tables": [
     {
@@ -19,21 +19,21 @@
     },
     {
       "stem": "table_s3_k27m_isogenic_and_dipgxiii_drugs",
-      "n_rows": 11,
+      "n_rows": 13,
       "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.csv",
       "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.md",
       "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s3_k27m_isogenic_and_dipgxiii_drugs.tex"
     },
     {
       "stem": "table_s4_9gsc_replication_and_nct03107780_admixture",
-      "n_rows": 22,
+      "n_rows": 23,
       "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.csv",
       "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.md",
       "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s4_9gsc_replication_and_nct03107780_admixture.tex"
     },
     {
       "stem": "table_s5_architectural_diagnostics_and_hardware_audit",
-      "n_rows": 17,
+      "n_rows": 18,
       "csv": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.csv",
       "md": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.md",
       "tex": "/Users/neuro/Downloads/Gliostate/cellgemma-gliostate-integration/manuscript/tables/table_s5_architectural_diagnostics_and_hardware_audit.tex"
@@ -69,6 +69,14 @@
     "v5_nct_m4c_noctrl_gw": 0.0559,
     "v5_nct_m4b_purified_hybrid_gw": 0.2409,
     "v5_nct_m4b_purified_hybrid_panel": -0.1015,
-    "v5_nct_p_m4b_vs_m3b_gw": 0.640625
+    "v5_nct_p_m4b_vs_m3b_gw": 0.640625,
+    "v6a_exact_ezh1_ezh2_ar1024_cos": 0.944,
+    "v6a_exact_ezh1_ezh2_ar1024_both_sign": 0.0,
+    "v6a_exact_ezh1_ezh2_logit_cos": 0.7743,
+    "v6a_exact_ezh1_ezh2_logit_both_sign": 0.1579,
+    "v6b_random_null_panel_mean": -0.1232,
+    "v6b_random_null_cdkn1a": -3.152,
+    "v6b_p_host_vs_random_cdkn1a": 0.0078125,
+    "v6b_p_host_vs_random_gdf15": 0.015625
   }
 }

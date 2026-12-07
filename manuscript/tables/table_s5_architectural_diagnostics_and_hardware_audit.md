@@ -1,4 +1,4 @@
-# Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v5).
+# Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v6).
 
 | Audit Category | Target / Run Stage | Key Measurement | Precision / Vocabulary / Status |
 | --- | --- | --- | --- |
@@ -19,3 +19,4 @@
 | Hardware v3 Clinical | NVIDIA L4 (22.03 GB) | Runtime = 434.5 s (peak 17.6 GB) | bfloat16_native_zero_quantization |
 | Hardware v4 Causal/Hybrid | NVIDIA L4 (22.03 GB) | Runtime = 476.9 s (peak 16.96 GB) | bfloat16_native_zero_quantization |
 | Hardware v5 Regime-2 Sens. | Tesla T4 (14.56 GB, High-RAM) | Runtime = 550.7 s (peak 12.13 GB) | bfloat16_native_zero_quantization_cpu_offload |
+| Hardware v6 Exact EZH1/2 & Null | NVIDIA A100-SXM4-40GB (39.49 GB) | Runtime = 403.6 s (peak 17.26 GB) | bfloat16_native_zero_quantization |

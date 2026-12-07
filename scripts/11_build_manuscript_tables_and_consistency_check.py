@@ -107,6 +107,7 @@ def main() -> None:
     v3 = json.loads((RES_DIR / "cellgemma_v3_clinical_and_mass_logit_results.json").read_text(encoding="utf-8"))
     v4 = json.loads((RES_DIR / "cellgemma_v4_admixture_and_hybrid_results.json").read_text(encoding="utf-8"))
     v5 = json.loads((RES_DIR / "cellgemma_v5_nct03107780_purified_hybrid_sensitivity.json").read_text(encoding="utf-8"))
+    v6 = json.loads((RES_DIR / "cellgemma_v6_ezh1_ezh2_and_random_ablation.json").read_text(encoding="utf-8"))
     cit = json.loads((RES_DIR / "citation_validation_report.json").read_text(encoding="utf-8"))
 
     e1 = v2["E1_gbo_ifng_all27_patients"]
@@ -172,17 +173,20 @@ def main() -> None:
         ])
     t2 = write_table("table_s2_cart_15drug_bbb_3body_reranking", "Table S2. Native bfloat16 15-drug x 2-GBO x 3-seed (90 AR-512 + 30 CGR-Logit) CNS CAR-T adjuvant screen contrasting 1-body antigen ranking against GlioState 3-body BBB/MHC/checkpoint gating.", s2_headers, s2_rows)
 
-    # --- Table S3: Pediatric H3.3K27M DMG (E3 SF8628 Isogenic + V3-B DIPGXIII Entinostat/Corin) ---
+    # --- Table S3: Pediatric H3.3K27M DMG (V6-A Exact EZH1+EZH2 + V2 Subunit Check + V3-B DIPGXIII) ---
     e3 = v2["E3_isogenic_k27m_prc2ko_v2"]
+    v6a = v6["V6A_exact_ezh1_ezh2_isogenic_k27m"]
     v3b = v3["V3B_dipgxiii_entinostat_and_corin"]["per_drug"]
     s3_headers = [
         "Cohort / Perturbation", "Comparator / Method", "Key Alignment / GW r",
         "DEG-100 ROC-AUC", "Sign-Flip / Top-100 Metric", "Interpretation",
     ]
     s3_rows = [
-        ["SF8628 Isogenic PRC2-KO (GSE293771)", "Observed Ground Truth (K27M vs WT)", f"cos = {e3['obs_cosine_K27M_vs_K27WT']:.4f}", "--", f"{e3['n_obs_k27m_vs_wt_sign_flips']}/{e3['n_active_prc2_genes_gt_025']} flips ({100*e3['frac_obs_sign_flip']:.1f}%)", "True genotype-dependent divergence"],
-        ["SF8628 Isogenic PRC2-KO (n=3 seeds)", "CellGemma AR-1024", f"cos = {e3['ar2048_prc2ko_mean_vec_cosine']:.4f} (rep {e3['ar2048_prc2ko_cosine_mean']:.3f}±{e3['ar2048_prc2ko_cosine_sd']:.3f})", "--", f"both-sign acc = {100*e3['ar2048_signflip_both_signs_correct']:.2f}% (1/19); inter r={e3['ar2048_interaction_diff_pearson']:.4f}", "Collinear point-mutation blindness"],
-        ["SF8628 Isogenic PRC2-KO", "CGR-Logit Bridge (282K vocab)", f"cos = {e3['logit_bridge_prc2ko_cosine']:.4f}", "--", f"both-sign acc = {100*e3['logit_bridge_signflip_both_signs_correct']:.2f}% (≈25% chance); inter r={e3['logit_bridge_interaction_diff_pearson']:.4f}", "Persists in dense logits (B_geno required)"],
+        ["SF8628 Isogenic EZH1+EZH2 DKO (GSE293771)", "Observed Ground Truth (K27M vs WT)", f"cos = {v6a['obs_cosine_K27M_vs_K27WT']:.4f}", "--", f"{v6a['n_obs_k27m_vs_wt_sign_flips']}/{v6a['n_active_prc2_genes_gt_025']} flips ({100*v6a['frac_obs_sign_flip']:.1f}%)", "True genotype-dependent divergence"],
+        ["SF8628 Exact EZH1+EZH2 (n=3 seeds, v6)", "CellGemma AR-1024", f"cos = {v6a['ar1024_mean_vec']['cosine_K27M_vs_K27WT']:.4f} (rep {v6a['ar1024_per_rep_cosine_mean']:.3f}±{v6a['ar1024_per_rep_cosine_sd']:.3f})", "--", f"both-sign acc = {100*v6a['ar1024_mean_vec']['signflip_both_signs_correct']:.2f}% (0/19); inter r={v6a['ar1024_mean_vec']['interaction_diff_pearson']:.4f}", "Exact-matched collinear blindness"],
+        ["SF8628 Exact EZH1+EZH2 (v6)", "CGR-Logit Raw / Mass-Logit (282K vocab)", f"Raw cos={v6a['logit_raw']['cosine_K27M_vs_K27WT']:.4f}; ML={v6a['mass_logit_050']['cosine_K27M_vs_K27WT']:.4f}", "--", f"both-sign acc = {100*v6a['logit_raw']['signflip_both_signs_correct']:.2f}% (3/19); inter r={v6a['logit_raw']['interaction_diff_pearson']:.4f} (ML {v6a['mass_logit_050']['interaction_diff_pearson']:.4f})", "Blindness persists in dense logits"],
+        ["SF8628 Single-Subunit KDs (v6)", "CGR-Logit Raw (EZH1 / EZH2)", f"EZH1 cos={v6a['single_kd_diagnostics']['KD_EZH1']['logit_raw_cosine']:.4f}; EZH2 cos={v6a['single_kd_diagnostics']['KD_EZH2']['logit_raw_cosine']:.4f}", "--", "--", "Single-subunit catalytic invariance"],
+        ["SF8628 Subunit Sensitivity: EZH2+SUZ12 (v2)", "CellGemma AR-1024 / CGR-Logit", f"AR cos={e3['ar2048_prc2ko_mean_vec_cosine']:.4f}; Logit cos={e3['logit_bridge_prc2ko_cosine']:.4f}", "--", f"AR both-sign={100*e3['ar2048_signflip_both_signs_correct']:.2f}% (1/19); Logit={100*e3['logit_bridge_signflip_both_signs_correct']:.2f}% (5/19)", "Alternate PRC2 subunit sensitivity"],
     ]
     for r in v3b:
         dname = r["drug_name"]
@@ -225,7 +229,7 @@ def main() -> None:
     ])
     for rkey, rlabel in [
         ("regime_1_raw_surgical_biopsy", "Regime 1: Raw Surgical Biopsy Source:"),
-        ("regime_2_admixture_purified_source", f"Regime 2: Admixture-Purified (-{v4b['n_excluded_admixture_genes']} host genes)"),
+        ("regime_2_admixture_purified_source", f"Regime 2: Host-Brain Gene Filter (-{v4b['n_excluded_admixture_genes']} list, mean 19.1 removed)"),
         ("regime_3_malignant_gsc_projected_source", "Regime 3: Naive 50/50 GSC Centroid Blend"),
     ]:
         rg = v4b[rkey]
@@ -234,6 +238,14 @@ def main() -> None:
             f"{rg['signed_prob_050_gw']:+.4f} (SP)", f"SP {rg['signed_prob_050_auc']:.4f}; Raw {rg['raw_logit_auc']:.4f}",
             f"{rg['mean_cdkn1a_raw_logit']:+.2f} ({rg['n_patients_positive_cdkn1a']}/8) / {rg['mean_mdm2_raw_logit']:+.2f} ({rg['n_patients_positive_mdm2']}/8) / {rg['mean_gdf15_raw_logit']:+.2f}",
         ])
+    v6b = v6["V6B_nct03107780_matched_random_deletion_control"]
+    rp = v6b["matched_random_deletion_pooled"]
+    s4_rows.append([
+        "V6-B Random Null (n=8)", f"Matched Random Del. (5 seeds, mean k={v6b['mean_k_removed_from_top1000_source']:.1f} top-1000 genes)", "--",
+        f"{rp['signed_prob_050_panel_mean']:+.4f} ± {rp['signed_prob_050_panel_sd_across_seeds']:.4f} (p={rp['wilcoxon_p_host_filtered_vs_random_panel']:.3f})",
+        f"{rp['signed_prob_050_gw_mean']:+.4f} (SP)", "--",
+        f"{rp['mean_cdkn1a_raw_logit']:+.2f} (p={rp['wilcoxon_p_host_filtered_vs_random_cdkn1a']:.4f}) / {rp['mean_mdm2_raw_logit']:+.2f} / {rp['mean_gdf15_raw_logit']:+.2f} (p={rp['wilcoxon_p_host_filtered_vs_random_gdf15']:.4f})",
+    ])
     s4_rows.append([
         "V4-C NCT03107780 LOPO", "Baseline: Mean Shift (Tahoe)", f"{v4c_nct['meanshift_panel_mean']:+.4f}",
         "--", f"{v4c_nct['meanshift_gw_mean']:.4f}", f"{v4c_nct['meanshift_auc_mean']:.4f}", "--",
@@ -270,6 +282,7 @@ def main() -> None:
     hw_v3 = v3["hardware"]
     hw_v4 = v4["hardware"]
     hw_v5 = v5["hardware"]
+    hw_v6 = v6["hardware"]
     s5_headers = ["Audit Category", "Target / Run Stage", "Key Measurement", "Precision / Vocabulary / Status"]
     s5_rows = []
     for row in e4["truncation_census_27_gbos"]:
@@ -285,10 +298,11 @@ def main() -> None:
         ["Hardware v3 Clinical", f"{hw_v3['gpu_name']} ({hw_v3['vram_total_gb']} GB)", f"Runtime = {hw_v3['total_runtime_sec']:.1f} s (peak {hw_v3['vram_peak_allocated_gb']} GB)", hw_v3["precision_mode"]],
         ["Hardware v4 Causal/Hybrid", f"{hw_v4['gpu_name']} ({hw_v4['vram_total_gb']} GB)", f"Runtime = {hw_v4['total_runtime_sec']:.1f} s (peak {hw_v4['vram_peak_allocated_gb']} GB)", hw_v4["precision_mode"]],
         ["Hardware v5 Regime-2 Sens.", f"{hw_v5['gpu_name']} ({hw_v5['vram_total_gb']} GB, High-RAM)", f"Runtime = {hw_v5['total_runtime_sec']:.1f} s (peak {hw_v5['vram_peak_allocated_gb']} GB)", hw_v5["precision_mode"]],
+        ["Hardware v6 Exact EZH1/2 & Null", f"{hw_v6['gpu_name']} ({hw_v6['vram_gb']} GB)", f"Runtime = {v6['total_elapsed_sec']:.1f} s (peak {hw_v6['peak_vram_gb']} GB)", v6["precision"]],
     ])
-    t5 = write_table("table_s5_architectural_diagnostics_and_hardware_audit", "Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v5).", s5_headers, s5_rows)
+    t5 = write_table("table_s5_architectural_diagnostics_and_hardware_audit", "Table S5. CellGemma architectural diagnostics (Rank-1000 truncation census, 10-decoder scale drift, 8-slot task_oh BatchNorm1d audit) and complete native bfloat16 GPU execution ledger (v2-v6).", s5_headers, s5_rows)
 
-    total_gpu_sec = round(float(v2["hardware_per_stage"]["total_gpu_runtime_sec"]) + float(hw_v3["total_runtime_sec"]) + float(hw_v4["total_runtime_sec"]) + float(hw_v5["total_runtime_sec"]), 1)
+    total_gpu_sec = round(float(v2["hardware_per_stage"]["total_gpu_runtime_sec"]) + float(hw_v3["total_runtime_sec"]) + float(hw_v4["total_runtime_sec"]) + float(hw_v5["total_runtime_sec"]) + float(v6["total_elapsed_sec"]), 1)
     ledger = {
         "generated_by": "scripts/11_build_manuscript_tables_and_consistency_check.py",
         "total_native_bf16_gpu_runtime_sec": total_gpu_sec,
@@ -325,6 +339,14 @@ def main() -> None:
             "v5_nct_m4b_purified_hybrid_gw": v5["models"]["M4b_Purified_Bilinear_Hybrid_v4_LOPO"]["pearson_gw_mean"],
             "v5_nct_m4b_purified_hybrid_panel": v5["models"]["M4b_Purified_Bilinear_Hybrid_v4_LOPO"]["pearson_panel_mean"],
             "v5_nct_p_m4b_vs_m3b_gw": v5["comparisons"]["wilcoxon_p_m4b_vs_m3b_no_cellgemma_gw"],
+            "v6a_exact_ezh1_ezh2_ar1024_cos": v6a["ar1024_mean_vec"]["cosine_K27M_vs_K27WT"],
+            "v6a_exact_ezh1_ezh2_ar1024_both_sign": v6a["ar1024_mean_vec"]["signflip_both_signs_correct"],
+            "v6a_exact_ezh1_ezh2_logit_cos": v6a["logit_raw"]["cosine_K27M_vs_K27WT"],
+            "v6a_exact_ezh1_ezh2_logit_both_sign": v6a["logit_raw"]["signflip_both_signs_correct"],
+            "v6b_random_null_panel_mean": rp["signed_prob_050_panel_mean"],
+            "v6b_random_null_cdkn1a": rp["mean_cdkn1a_raw_logit"],
+            "v6b_p_host_vs_random_cdkn1a": rp["wilcoxon_p_host_filtered_vs_random_cdkn1a"],
+            "v6b_p_host_vs_random_gdf15": rp["wilcoxon_p_host_filtered_vs_random_gdf15"],
         },
     }
     (MAN_DIR / "consistency_ledger.json").write_text(json.dumps(ledger, indent=2), encoding="utf-8")
