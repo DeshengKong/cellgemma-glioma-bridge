@@ -238,7 +238,7 @@ def build_figure2(data: dict) -> dict:
         f"AR-512 (90 Runs) Emitted GPNMB in {e2['n_drugs_ar2048_emitting_gpnmb']}/15 & IL13RA2 in {e2['n_drugs_ar2048_emitting_il13ra2']}/15 Drugs"
     )
 
-    # --- Panel B: Dynamic Slopegraph (1-Body Logit Dish Rank -> 3-Body x NeuroVasc-BBB Rank) ---
+    # --- Panel B: Dynamic Slopegraph (1-Body Logit Dish Rank -> Multi-Parameter CNS x BBB Rank) ---
     for r in drugs:
         rk1 = r["rank_1body_logit"]
         rk3 = r["rank_3body_bbb_logit"]
@@ -263,12 +263,12 @@ def build_figure2(data: dict) -> dict:
     ax_b.set_xlim(-0.88, 1.88)
     ax_b.set_ylim(len(drugs) + 3.0, 0.3)
     ax_b.set_xticks([0.0, 1.0])
-    ax_b.set_xticklabels(["1-Body CGR-Logit Dish Score\n(4 Antigens + CALR)", "GlioState 3-Body × BBB Rank\n(ImmunoBridge + NeuroVasc θ_NE)"])
+    ax_b.set_xticklabels(["1-Body CGR-Logit Dish Score\n(4 Antigens + CALR)", "Multi-Parameter CNS × BBB Rank\n(Antigen + MHC-I/Checkpt. × BBB θ_NE)"])
     ax_b.set_yticks([])
     handles_b = [
         mpl.lines.Line2D([0], [0], color=OI["green"], lw=1.6, marker="o", markersize=4.5, label="Promoted ≥3 Ranks (CNS-Penetrant, MHC+)"),
         mpl.lines.Line2D([0], [0], color=OI["vermilion"], lw=1.6, ls="--", marker="s", markersize=4.5, label="Demoted ≥3 Ranks (BBB-Efflux / Checkpt.)"),
-        mpl.lines.Line2D([0], [0], color=OI["blue"], lw=1.4, marker="o", markersize=4.5, label="* = NeuroVasc-BBB LOOCV Verified (n=7)"),
+        mpl.lines.Line2D([0], [0], color=OI["blue"], lw=1.4, marker="o", markersize=4.5, label="* = Published Human CNS-PK Verified (n=7)"),
     ]
     ax_b.legend(handles=handles_b, loc="lower center", bbox_to_anchor=(0.5, 0.01), frameon=True, facecolor="#FFFFFF", fontsize=6.4)
     ax_b.set_title(

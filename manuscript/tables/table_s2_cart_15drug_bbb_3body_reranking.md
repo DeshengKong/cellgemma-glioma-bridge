@@ -1,4 +1,4 @@
-# Table S2. Native bfloat16 15-drug x 2-GBO x 3-seed (90 AR-512 + 30 CGR-Logit) CNS CAR-T adjuvant screen contrasting 1-body antigen ranking against GlioState 3-body BBB/MHC/checkpoint gating.
+# Table S2. Native bfloat16 15-drug x 2-GBO x 3-seed (90 AR-512 + 30 CGR-Logit) CNS CAR-T adjuvant screen contrasting 1-body antigen ranking against multi-parameter BBB/MHC-I/checkpoint gating.
 
 | Drug | Group | BBB θ_NE | LOOCV BBB | AR GPNMB (runs) | AR EGFR (runs) | Logit GPNMB | Logit MHC-I | Logit PD-L1/IDO1 | 1-Body Rank (Logit) | 3-Body BBB Rank (Logit) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

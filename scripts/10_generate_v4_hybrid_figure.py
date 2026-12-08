@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Step 10: Publication-Grade Figure 4 for v4 9-Line Human GBM GSC Replication,
-Causal Surgical Admixture Purification on NCT03107780, and End-to-End
-CellGemma-GlioState Bilinear cis-ATAC Hybrid v4 (Strict LOPO-CV).
+Host-Brain Prompt Filtering on NCT03107780 (GSE280951), and End-to-End
+CellGemma × cis-ATAC Bilinear Hybrid (Strict LOPO-CV).
 
 Zero hard-coded metric literals: 100% dynamically bound to
 `results/cellgemma_v4_admixture_and_hybrid_results.json`.
@@ -100,7 +100,7 @@ def build_figure4(v4: dict) -> dict:
     ax_a.set_xticks(x_a)
     ax_a.set_xticklabels(labels_a, fontsize=6.7)
     ax_a.set_ylim(-0.82, 0.94)
-    ax_a.set_ylabel("TP53 / P4 18-Gene Panel Pearson r (MDM2i Zero-Shot)")
+    ax_a.set_ylabel("18-Gene TP53 Pharmacodynamic Panel Pearson r (MDM2i Zero-Shot)")
     ax_a.set_title(
         f"A. 9-Line Human TP53-WT GBM GSC Replication + Normal HBMEC Control\n"
         f"Signed-Prob Wins {s9['n_gsc_signed_prob_beats_ar512_panel']}/9 GSCs "
@@ -161,7 +161,7 @@ def build_figure4(v4: dict) -> dict:
     ax_b2.tick_params(axis="y", colors=OI["vermilion"])
     ax_b2.grid(False)
     ax_b2.plot(x_b, pan_sp_b, color=OI["vermilion"], marker="D", markersize=7.0, linewidth=1.9,
-               label="TP53/P4 Panel r (Signed-Prob, right)")
+               label="18-Gene TP53 Panel r (Signed-Prob, right)")
     badge_offsets = [(0.02, 0.14), (0.0, 0.15), (-0.08, 0.14), (-0.06, -0.13)]
     for (xi, yi), (dx, dy) in zip(zip(x_b, pan_sp_b), badge_offsets):
         ax_b2.annotate(
@@ -182,9 +182,9 @@ def build_figure4(v4: dict) -> dict:
     ax_b.set_ylim(-8.5, 15.2)
     ax_b2.set_ylim(-0.72, 0.50)
     ax_b.set_ylabel("Mean Canonical TP53 Log-Odds (log P(+) − log P(−))")
-    ax_b2.set_ylabel("Zero-Shot TP53/P4 Panel Pearson r (n=8)", color=OI["vermilion"])
+    ax_b2.set_ylabel("Zero-Shot 18-Gene TP53 Panel Pearson r (n=8)", color=OI["vermilion"])
     ax_b.set_title(
-        f"B. Host-Gene Prompt Filtering vs. Matched Random Deletion (NCT03107780, n={v4b['n_patients']})\n"
+        f"B. Host-Gene Prompt Filtering vs. Matched Random Deletion (NCT03107780 / GSE280951, n={v4b['n_patients']})\n"
         f"vs. Random Null: CDKN1A p={rand_pool['wilcoxon_p_host_filtered_vs_random_cdkn1a']:.4f} (8/8), "
         f"GDF15 p={rand_pool['wilcoxon_p_host_filtered_vs_random_gdf15']:.4f} (7/8); Panel p={rand_pool['wilcoxon_p_host_filtered_vs_random_panel']:.3f}"
     )
@@ -199,10 +199,10 @@ def build_figure4(v4: dict) -> dict:
     mg = v4c_gbo["models"]
     gbo_order = [
         ("Mean Shift\n(Zero-Shot)", v4c_gbo["meanshift_gw_mean"], v4c_gbo["meanshift_auc_mean"], OI["gray"]),
-        ("M2: GlioState\ncis-ATAC Only", mg["M2_GlioState_cisATAC_Only_LOPO"]["pearson_gw_mean"], mg["M2_GlioState_cisATAC_Only_LOPO"]["roc_auc_deg100_mean"], OI["orange"]),
+        ("M2: Surgical GBM\ncis-ATAC Only", mg["M2_GlioState_cisATAC_Only_LOPO"]["pearson_gw_mean"], mg["M2_GlioState_cisATAC_Only_LOPO"]["roc_auc_deg100_mean"], OI["orange"]),
         ("M1: CellGemma\nMass-Logit v2", mg["M1_MassLogit_v2_LOPO"]["pearson_gw_mean"], mg["M1_MassLogit_v2_LOPO"]["roc_auc_deg100_mean"], OI["skyblue"]),
         ("M3: MS+ctrl+\ncis-ATAC (No CG)", mg["M3_MS_plus_cisATAC_NoCellGemma_LOPO"]["pearson_gw_mean"], mg["M3_MS_plus_cisATAC_NoCellGemma_LOPO"]["roc_auc_deg100_mean"], OI["purple"]),
-        ("M4: CellGemma×\nGlioState Hybrid v4", mg["M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO"]["pearson_gw_mean"], mg["M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO"]["roc_auc_deg100_mean"], OI["green"]),
+        ("M4: CellGemma ×\ncis-ATAC Hybrid", mg["M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO"]["pearson_gw_mean"], mg["M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO"]["roc_auc_deg100_mean"], OI["green"]),
     ]
     x_c = np.arange(len(gbo_order))
     wc = 0.56
@@ -236,12 +236,12 @@ def build_figure4(v4: dict) -> dict:
     ax_c.set_ylabel("Strict LOPO-CV Genome-Wide Pearson Δ (n=27 GBOs)")
     ax_c.set_title(
         f"C. GSE185213 Surgical GBM Organoids (n=27, IFN-γ): Strict LOPO-CV Nested Ablation\n"
-        f"Bilinear Hybrid v4 (r={gws_c[-1]:.4f}, AUC={aucs_c[-1]:.3f}): Modest Consistent Gain over M3 (+0.0054 r, 23/27)"
+        f"CellGemma × cis-ATAC Hybrid (M4, r={gws_c[-1]:.4f}, AUC={aucs_c[-1]:.3f}): Consistent Gain over M3 (+0.0054 r, 23/27)"
     )
     ax_c.text(
         0.02, 0.03,
         f"Synapse-30 Panel r: M3 (No CellGemma) = {mg['M3_MS_plus_cisATAC_NoCellGemma_LOPO']['pearson_panel_mean']:.3f}  ->  "
-        f"M4 (Bilinear Hybrid v4) = {mg['M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO']['pearson_panel_mean']:.3f}",
+        f"M4 (CellGemma × cis-ATAC Hybrid) = {mg['M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO']['pearson_panel_mean']:.3f}",
         transform=ax_c.transAxes, fontsize=6.6,
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#F4F9F7", edgecolor=OI["green"], linewidth=0.7),
     )
@@ -260,9 +260,9 @@ def build_figure4(v4: dict) -> dict:
         ("ctrl_expr", "Baseline ctrl_expr (homeostasis)"),
         ("mass_logit", "CellGemma Mass-Logit v2"),
         ("ml_x_open", "Bilinear: Mass-Logit × cis-ATAC open"),
-        ("di_ac_minus_opc", "GlioState cis-ATAC (AC − OPC)"),
+        ("di_ac_minus_opc", "Surgical Multiome cis-ATAC (AC − OPC)"),
         ("ml_x_diff", "Bilinear: Mass-Logit × (AC − OPC)"),
-        ("pr_open", "GlioState cis-ATAC (pr_open)"),
+        ("pr_open", "Surgical Multiome cis-ATAC (pr_open)"),
     ]
     nct_key_map = {"mass_logit": "mass_logit_proj"}
     labels_d = [lbl for _, lbl in feat_spec]
@@ -305,7 +305,7 @@ def build_figure4(v4: dict) -> dict:
     ax_d.legend(loc="center right", bbox_to_anchor=(0.99, 0.56), frameon=True, facecolor="#FFFFFF", fontsize=6.4)
 
     fig.suptitle(
-        "CellGemma–GlioState v4/v6 (Native BF16): 9-GSC Replication, Host-Brain Prompt Filtering, and Bilinear cis-ATAC Hybrid",
+        "CellGemma Primary Glioma Audit (Native BF16): 9-GSC Replication, Host-Brain Prompt Filtering, and Bilinear cis-ATAC Hybrid",
         fontsize=10.8, fontweight="bold",
     )
 

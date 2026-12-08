@@ -1,4 +1,4 @@
-# Table S4. Independent 9-line human TP53-WT GBM GSC + normal HBMEC replication (V4-A), NCT03107780 surgical admixture purification (V4-B), strict LOPO-CV ablation (V4-C), and Regime 2 purified Bilinear Hybrid sensitivity analysis (V5).
+# Table S4. Independent 9-line human TP53-WT GBM GSC + normal HBMEC replication (GSE280891, GSE291870), NCT03107780 (GSE280951) host-brain prompt filtering vs. matched random deletion, strict LOPO-CV ablation, and Regime 2 Bilinear Hybrid sensitivity analysis.
 
 | Block / Cohort | Sample / Regime / Model | AR-512 / Baseline Panel r | Signed-Prob / Model Panel r | GW Pearson r (variant) | DEG-100 AUC (variant) | CDKN1A / MDM2 / GDF15 Log-Odds |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,9 @@
 | V6-B Random Null (n=8) | Matched Random Del. (5 seeds, mean k=19.1 top-1000 genes) | -- | -0.1232 ± 0.0786 (p=0.195) | +0.0253 (SP) | -- | -3.15 (p=0.0078) / +0.81 / -4.95 (p=0.0156) |
 | V4-C NCT03107780 LOPO | Baseline: Mean Shift (Tahoe) | -0.0885 | -- | 0.0120 | 0.5315 | -- |
 | V4-C NCT03107780 LOPO | M1: CellGemma Mass-Logit Raw LOPO | -- | -0.1338 | 0.0252 ± 0.0274 | 0.5414 | w_ctrl=+0.0000 |
-| V4-C NCT03107780 LOPO | M2: GlioState Baseline + cis-ATAC Only | -- | -0.0955 | 0.2393 ± 0.1155 | 0.8276 | w_ctrl=-0.0206 |
+| V4-C NCT03107780 LOPO | M2: Baseline Homeostasis + Surgical cis-ATAC Only | -- | -0.0955 | 0.2393 ± 0.1155 | 0.8276 | w_ctrl=-0.0206 |
 | V4-C NCT03107780 LOPO | M3b: MS + ctrl + cis-ATAC (No CellGemma) | -- | -0.0986 | 0.2404 ± 0.1152 | 0.8291 | w_ctrl=-0.0206 |
-| V4-C NCT03107780 LOPO | M4: Bilinear Hybrid v4 (Regime 3 proj. logits) | -- | -0.0996 | 0.2408 ± 0.1146 | 0.8294 | w_ctrl=-0.0206 |
-| V5 Sensitivity (Regime 2) | V5 M3c: Regime 2 Purified Logits LOPO | -- | -0.0385 | 0.0430 ± 0.0412 | 0.5599 | w_ctrl=+0.0000; sp×open=+0.0000 |
+| V4-C NCT03107780 LOPO | M4: CellGemma × cis-ATAC Bilinear Hybrid (Regime 3 proj. logits) | -- | -0.0996 | 0.2408 ± 0.1146 | 0.8294 | w_ctrl=-0.0206 |
+| V5 Sensitivity (Regime 2) | V5 M3c: Regime 2 Host-Filtered Logits LOPO | -- | -0.0385 | 0.0430 ± 0.0412 | 0.5599 | w_ctrl=+0.0000; sp×open=+0.0000 |
 | V5 Sensitivity (Regime 2) | V5 M4c: Regime 2 Bilinear Hybrid (No ctrl_expr) | -- | -0.1588 | 0.0559 ± 0.0547 | 0.5948 | w_ctrl=+0.0000; sp×open=+0.0047 |
-| V5 Sensitivity (Regime 2) | V5 M4b: Regime 2 Bilinear Hybrid v4 (Full) | -- | -0.1015 | 0.2409 ± 0.1136 | 0.8284 | w_ctrl=-0.0205; sp×open=+0.0034 |
+| V5 Sensitivity (Regime 2) | V5 M4b: Regime 2 CellGemma × cis-ATAC Bilinear Hybrid (Full) | -- | -0.1015 | 0.2409 ± 0.1136 | 0.8284 | w_ctrl=-0.0205; sp×open=+0.0034 |

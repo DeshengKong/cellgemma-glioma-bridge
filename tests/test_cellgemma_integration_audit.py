@@ -214,9 +214,12 @@ def test_v5_manuscript_tables_pdf_and_bibtex_integrity() -> None:
             tp = Path(t[ext])
             assert tp.exists() and tp.stat().st_size > 300, f"Missing table file: {tp}"
 
-    # Verify 100% BibTeX key resolution across .md, .tex, and reviewer response pack
+    # Verify 100% BibTeX key resolution across .md, .tex (15 refs), and internal reviewer pack (16 refs)
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", BIB_FILE.read_text(encoding="utf-8")))
+    man_bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", (man_dir / "cellgemma_2026.bib").read_text(encoding="utf-8")))
     assert len(bib_keys) == 16
+    assert len(man_bib_keys) == 15
+    assert "kassis2026skills" not in man_bib_keys
     md_text = md_path.read_text(encoding="utf-8")
     tex_text = tex_path.read_text(encoding="utf-8")
     rev_text = rev_path.read_text(encoding="utf-8")
@@ -227,10 +230,10 @@ def test_v5_manuscript_tables_pdf_and_bibtex_integrity() -> None:
         tex_cites.update(k.strip() for k in grp.split(","))
     rev_cites = set(re.findall(r"(?<![A-Za-z0-9._-])@([a-z0-9_]+)", rev_text))
 
-    assert md_cites.issubset(bib_keys), f"Unresolved .md citations: {md_cites - bib_keys}"
-    assert tex_cites.issubset(bib_keys), f"Unresolved .tex citations: {tex_cites - bib_keys}"
+    assert md_cites.issubset(man_bib_keys), f"Unresolved .md citations: {md_cites - man_bib_keys}"
+    assert tex_cites.issubset(man_bib_keys), f"Unresolved .tex citations: {tex_cites - man_bib_keys}"
     assert rev_cites.issubset(bib_keys), f"Unresolved reviewer pack citations: {rev_cites - bib_keys}"
-    assert md_cites == bib_keys and tex_cites == bib_keys
+    assert md_cites == man_bib_keys and tex_cites == man_bib_keys
 
 
 def test_v5_abstract_word_limit_and_audit_fixes() -> None:
@@ -274,16 +277,28 @@ def test_v5_purified_hybrid_sensitivity_and_author_metadata() -> None:
     assert abs(m4b["pearson_gw_mean"] - m3b["pearson_gw_mean"]) < 0.01
     assert v5["comparisons"]["wilcoxon_p_m4b_vs_m3b_no_cellgemma_gw"] > 0.05
 
-    # Verify authorized author, affiliation, email, competing interests, and 100% self-contained submission cleanliness
+    # Verify authorized institutional author, ORCID, GEO provenance, competing interests, and 100% self-contained cleanliness
     for fname in ("cellgemma_gliostate_brief_comm.md", "cellgemma_gliostate_brief_comm.tex"):
         txt = (REPO_ROOT / "manuscript" / fname).read_text(encoding="utf-8")
         assert "Desheng Kong" in txt
         assert "Peking University International Hospital" in txt
-        assert "spinalcord.cn@gmail.com" in txt
+        assert "kongdesheng@pkuih.edu.cn" in txt
+        assert "0000-0002-9824-8850" in txt
+        assert "spinalcord.cn@gmail.com" not in txt
+        for geo_id in ("GSE185213", "GSE293771", "GSE280891", "GSE291870", "GSE280951", "GSE290547", "GSE274986"):
+            assert geo_id in txt, f"Missing public GEO accession {geo_id} in {fname}"
         assert "The author declares no competing interests." in txt
         assert "no specific external" in txt.lower()
-        for forbidden in ("AUTHOR_LIST_PENDING", "AFFILIATIONS_PENDING", "FUNDING_AND_COMPETING_INTERESTS_PENDING", "Drafting Scaffold", "0.7756", "0.5150"):
+        for forbidden in ("AUTHOR_LIST_PENDING", "AFFILIATIONS_PENDING", "FUNDING_AND_COMPETING_INTERESTS_PENDING", "Drafting Scaffold", "0.7756", "0.776", "0.5150"):
             assert forbidden not in txt, f"Forbidden draft/unpublished token {forbidden} in {fname}"
+        for internal_code in ("gliostate", "neurovasc", "immunobridge", "tp53/p4", "agentic", "kassis2026skills"):
+            assert internal_code not in txt.lower(), f"Internal/screening-trigger token '{internal_code}' found in {fname}"
+    readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "kongdesheng@pkuih.edu.cn" in readme_txt and "0000-0002-9824-8850" in readme_txt
+    for geo_id in ("GSE185213", "GSE293771", "GSE280891", "GSE291870", "GSE280951", "GSE290547", "GSE274986"):
+        assert geo_id in readme_txt, f"Missing public GEO accession {geo_id} in README.md"
+    for internal_code in ("gliostate", "neurovasc", "immunobridge", "tp53/p4", "0.776", "0.7756", "reviewer_response_pack"):
+        assert internal_code not in readme_txt.lower(), f"Internal token '{internal_code}' found in public README.md"
     for extra in ("cover_letter_communications_biology.md", "reporting_summary_draft.md", "SUBMISSION_CHECKLIST.md"):
         p = REPO_ROOT / "manuscript" / extra
         assert p.exists() and p.stat().st_size > 1000, f"Missing submission companion file: {p}"
@@ -307,6 +322,7 @@ def test_v5_standalone_release_and_submission_portal_pack() -> None:
         "06_Figure4_9GSC_Admixture_and_Bilinear_Hybrid.pdf",
         "07_Supplementary_Tables_S1_to_S5.zip",
         "08_Reporting_Summary_Reference_Answers.md",
+        "09_arXiv_LaTeX_Source_v1.3.2.tar.gz",
     ]
     for fn in expected_portal:
         fp = portal_dir / fn
@@ -359,7 +375,10 @@ def test_v6_exact_ezh1_ezh2_random_ablation_and_calibrated_wording() -> None:
     assert "85.2\\% (23/27) (Fig.~1d; Table~S5)" in tex_txt
 
     cl_tex = (REPO_ROOT / "manuscript" / "cover_letter_communications_biology.tex").read_text(encoding="utf-8")
-    assert "submitted to \\texttt{bioRxiv}" in cl_tex
+    assert "kongdesheng@pkuih.edu.cn" in cl_tex
+    assert "0000-0002-9824-8850" in cl_tex
+    assert "GSE280951" in cl_tex and "GSE290547" in cl_tex and "GSE274986" in cl_tex
+    assert "gliostate" not in cl_tex.lower()
     assert "posted to \\texttt{bioRxiv}" not in cl_tex
 
 

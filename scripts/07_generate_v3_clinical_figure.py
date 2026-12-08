@@ -93,7 +93,7 @@ def build_figure3(v3: dict, v2: dict) -> dict:
     ax_a.bar(x_a - w / 2, gs_panel, width=w, color=OI["skyblue"], edgecolor=OI["black"], linewidth=0.55,
              label="GSE280891 3D Gliomaspheres (BT145/BT286, TP53 18-Gene Panel r)")
     ax_a.bar(x_a + w / 2, nct_panel, width=w, color=OI["vermilion"], hatch="//", edgecolor=OI["black"], linewidth=0.55,
-             label="NCT03107780 In Vivo Surgical Biopsies (n=8, TP53 18-Gene Panel r)")
+             label="NCT03107780 (GSE280951) Surgical Biopsies (n=8, 18-Gene TP53 Panel r)")
 
     for i in range(5):
         v_g, v_n = gs_panel[i], nct_panel[i]

@@ -141,9 +141,9 @@ def main() -> None:
     ])
     for mkey, label, pnote in [
         ("M1_MassLogit_v2_LOPO", "V4-C M1: CellGemma Mass-Logit v2 LOPO", "--"),
-        ("M2_GlioState_cisATAC_Only_LOPO", "V4-C M2: GlioState cis-ATAC Only LOPO", "--"),
+        ("M2_GlioState_cisATAC_Only_LOPO", "V4-C M2: Surgical Multiome cis-ATAC Only LOPO", "--"),
         ("M3_MS_plus_cisATAC_NoCellGemma_LOPO", "V4-C M3: MS + ctrl + cis-ATAC (No CellGemma)", "--"),
-        ("M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO", "V4-C M4: CellGemma-GlioState Bilinear Hybrid v4", f"{fmt_p(v4c_gbo['wilcoxon_p_hybrid_vs_meanshift_gw'])} (vs MS); {fmt_p(v4c_gbo['wilcoxon_p_hybrid_vs_m3_no_cellgemma_gw'])} (vs M3)"),
+        ("M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO", "V4-C M4: CellGemma × cis-ATAC Bilinear Hybrid", f"{fmt_p(v4c_gbo['wilcoxon_p_hybrid_vs_meanshift_gw'])} (vs MS); {fmt_p(v4c_gbo['wilcoxon_p_hybrid_vs_m3_no_cellgemma_gw'])} (vs M3)"),
     ]:
         md = v4c_gbo["models"][mkey]
         wins = f"{v4c_gbo['n_wins_hybrid_vs_meanshift_gw']}/27 (vs MS); {v4c_gbo['n_wins_hybrid_vs_m3_no_cellgemma_gw']}/27 (vs M3)" if mkey.startswith("M4") else "--"
@@ -154,7 +154,7 @@ def main() -> None:
             f"{md['pearson_panel_mean']:.4f}",
             wins, pnote,
         ])
-    t1 = write_table("table_s1_gbo_ifng_horizon_and_lopo_ablation", "Table S1. GSE185213 (n=27 surgical GBM organoids, IFN-gamma) causal horizon collapse, Mass-Weighted CGR-Logit v2, Sentinel-Pinned ablation, and strict LOPO-CV Bilinear Hybrid v4 benchmark.", s1_headers, s1_rows)
+    t1 = write_table("table_s1_gbo_ifng_horizon_and_lopo_ablation", "Table S1. GSE185213 (n=27 surgical GBM organoids, IFN-gamma) causal horizon collapse, Mass-Weighted CGR-Logit v2, Sentinel-Pinned ablation, and strict LOPO-CV CellGemma × cis-ATAC Bilinear Hybrid benchmark.", s1_headers, s1_rows)
 
     # --- Table S2: E2 15-Drug x 3-Rep CAR-T + BBB 3-Body Screen ---
     e2 = v2["E2_gbm_cart_15drug_3rep_screen"]
@@ -171,7 +171,7 @@ def main() -> None:
             f"{d['logit_gpnmb']:+.2f}", f"{d['logit_mhci']:+.2f}", f"{d['logit_checkpoint_pdl1_ido1']:+.2f}",
             f"#{d['rank_1body_logit']}", f"#{d['rank_3body_bbb_logit']}",
         ])
-    t2 = write_table("table_s2_cart_15drug_bbb_3body_reranking", "Table S2. Native bfloat16 15-drug x 2-GBO x 3-seed (90 AR-512 + 30 CGR-Logit) CNS CAR-T adjuvant screen contrasting 1-body antigen ranking against GlioState 3-body BBB/MHC/checkpoint gating.", s2_headers, s2_rows)
+    t2 = write_table("table_s2_cart_15drug_bbb_3body_reranking", "Table S2. Native bfloat16 15-drug x 2-GBO x 3-seed (90 AR-512 + 30 CGR-Logit) CNS CAR-T adjuvant screen contrasting 1-body antigen ranking against multi-parameter BBB/MHC-I/checkpoint gating.", s2_headers, s2_rows)
 
     # --- Table S3: Pediatric H3.3K27M DMG (V6-A Exact EZH1+EZH2 + V2 Subunit Check + V3-B DIPGXIII) ---
     e3 = v2["E3_isogenic_k27m_prc2ko_v2"]
@@ -252,9 +252,9 @@ def main() -> None:
     ])
     for mkey, mlabel in [
         ("M1_CellGemma_MassLogit_Raw_LOPO", "M1: CellGemma Mass-Logit Raw LOPO"),
-        ("M2_GlioState_cisATAC_Only_LOPO", "M2: GlioState Baseline + cis-ATAC Only"),
+        ("M2_GlioState_cisATAC_Only_LOPO", "M2: Baseline Homeostasis + Surgical cis-ATAC Only"),
         ("M3b_MS_plus_cisATAC_NoCellGemma_LOPO", "M3b: MS + ctrl + cis-ATAC (No CellGemma)"),
-        ("M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO", "M4: Bilinear Hybrid v4 (Regime 3 proj. logits)"),
+        ("M4_CellGemma_GlioState_Bilinear_Hybrid_v4_LOPO", "M4: CellGemma × cis-ATAC Bilinear Hybrid (Regime 3 proj. logits)"),
     ]:
         md = v4c_nct["models"][mkey]
         s4_rows.append([
@@ -263,9 +263,9 @@ def main() -> None:
             f"w_ctrl={md['mean_std_weights'].get('ctrl_expr', 0.0):+.4f}",
         ])
     for mkey, mlabel in [
-        ("M3c_AdmixturePurified_Logit_LOPO", "V5 M3c: Regime 2 Purified Logits LOPO"),
+        ("M3c_AdmixturePurified_Logit_LOPO", "V5 M3c: Regime 2 Host-Filtered Logits LOPO"),
         ("M4c_Purified_Bilinear_NoCtrl_LOPO", "V5 M4c: Regime 2 Bilinear Hybrid (No ctrl_expr)"),
-        ("M4b_Purified_Bilinear_Hybrid_v4_LOPO", "V5 M4b: Regime 2 Bilinear Hybrid v4 (Full)"),
+        ("M4b_Purified_Bilinear_Hybrid_v4_LOPO", "V5 M4b: Regime 2 CellGemma × cis-ATAC Bilinear Hybrid (Full)"),
     ]:
         md = v5["models"][mkey]
         s4_rows.append([
@@ -273,7 +273,7 @@ def main() -> None:
             f"{md['pearson_gw_mean']:.4f} ± {md['pearson_gw_sd']:.4f}", f"{md['roc_auc_deg100_mean']:.4f}",
             f"w_ctrl={md['mean_std_weights'].get('ctrl_expr', 0.0):+.4f}; sp×open={md['mean_std_weights'].get('sp_pur_x_open', 0.0):+.4f}",
         ])
-    t4 = write_table("table_s4_9gsc_replication_and_nct03107780_admixture", "Table S4. Independent 9-line human TP53-WT GBM GSC + normal HBMEC replication (V4-A), NCT03107780 surgical admixture purification (V4-B), strict LOPO-CV ablation (V4-C), and Regime 2 purified Bilinear Hybrid sensitivity analysis (V5).", s4_headers, s4_rows)
+    t4 = write_table("table_s4_9gsc_replication_and_nct03107780_admixture", "Table S4. Independent 9-line human TP53-WT GBM GSC + normal HBMEC replication (GSE280891, GSE291870), NCT03107780 (GSE280951) host-brain prompt filtering vs. matched random deletion, strict LOPO-CV ablation, and Regime 2 Bilinear Hybrid sensitivity analysis.", s4_headers, s4_rows)
 
     # --- Table S5: Architectural Diagnostics (E4A/E4B) & Native BF16 Hardware Audit ---
     e4 = v2["E4_architectural_diagnostics_v2"]
