@@ -315,12 +315,16 @@ def test_v5_standalone_release_and_submission_portal_pack() -> None:
     portal_dir = REPO_ROOT / "manuscript" / "submission_portal_pack"
     expected_portal = [
         "01_Manuscript_Kong_CellGemma_Glioma_2026.pdf",
+        "01b_Manuscript_Kong_CellGemma_Glioma_2026.docx",
         "02_Cover_Letter_Communications_Biology.pdf",
+        "02b_Cover_Letter_Communications_Biology.docx",
         "03_Figure1_GBO_IFNg_Horizon_and_Logit.pdf",
         "04_Figure2_CART_BBB_K27M_and_Diagnostics.pdf",
         "05_Figure3_Clinical_Navtemadlin_DIPG_and_MassLogit.pdf",
         "06_Figure4_9GSC_Admixture_and_Bilinear_Hybrid.pdf",
         "07_Supplementary_Tables_S1_to_S5.zip",
+        "07b_Supplementary_Tables_S1_to_S5.docx",
+        "07c_Supplementary_Tables_S1_to_S5.xlsx",
         "08_Reporting_Summary_Reference_Answers.md",
         "09_arXiv_LaTeX_Source_v1.3.2.tar.gz",
     ]
